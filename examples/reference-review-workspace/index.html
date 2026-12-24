@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>書類確認 | 受付業務</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><span class="mark" aria-hidden="true">▤</span> 受付業務</div><span class="divider"></span><span class="crumb">書類確認</span><span class="demo">合成データ</span></header>
+<main>
+<div class="heading"><div><h1>書類確認</h1><p>受付済みの書類と照合結果を確認します。</p></div><button id="export" class="secondary">確認済みをCSV出力</button></div>
+<div class="workspace">
+<section class="queue" aria-labelledby="list-heading"><div class="queue-head"><h2 id="list-heading">受付一覧</h2><p id="summary"></p><label class="sr-only" for="search">受付番号・取引先で検索</label><input id="search" type="search" placeholder="受付番号・取引先で検索"><div class="tabs" role="group" aria-label="確認状態"><button data-filter="すべて" aria-pressed="true">すべて</button><button data-filter="未確認" aria-pressed="false">未確認</button><button data-filter="保留" aria-pressed="false">保留</button><button data-filter="確認済み" aria-pressed="false">確認済み</button></div></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">受付番号・取引先</th><th scope="col">AI照合</th><th scope="col">担当者</th></tr></thead><tbody id="rows"></tbody></table><p id="empty" hidden>該当する書類はありません。</p></div></section>
+<section class="detail" id="detail" aria-label="選択した書類"></section>
+</div>
+<p role="status" id="notice" class="notice" aria-live="polite"></p>
+</main><script type="module" src="app.mjs"></script></body></html>

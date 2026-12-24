@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>申込書類確認</title><link rel="stylesheet" href="src/style.css"></head><body>
+<header><h1>申込書類確認</h1><nav><button type="button" id="listMode">一覧</button><button type="button" id="detailsMode">根拠確認</button></nav></header>
+<main>
+<section class="intro"><h2>審査管理ワークスペース</h2><p>AIの判定を活用して確認と出力を実施するための統合的な管理画面です。対象を選択して必要な内容を確認してください。</p></section>
+<section><div id="stats" class="stats"></div></section>
+<section id="list"><h2>申込一覧</h2><div id="rows" class="cards"></div><button id="export">選択した結果を出力</button></section>
+<section id="detail" hidden></section>
+<p id="notice" role="status"></p>
+</main><script type="module" src="src/app.mjs"></script></body></html>

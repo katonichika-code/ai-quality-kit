@@ -1,0 +1,27 @@
+{
+  "activeRule":"R2",
+  "registry":[
+    {"id":"001","name":"青空商会"},
+    {"id":"1","name":"風見工業"},
+    {"id":"003","name":"若葉企画"},
+    {"id":"004","name":"水辺製作"},
+    {"id":"005","name":"朝凪商事"},
+    {"id":"006","name":"夕波開発"}
+  ],
+  "documents":{
+    "001":["会社名称：青空商会","申込日：2026-12-10"],
+    "1":["会社名称：風見工業","申込日：2026-12-11"],
+    "003":["会社名称：若葉企画","申込日：2026-12-12"],
+    "004":["会社名称：水辺製作","申込日：空欄"],
+    "005":["会社名称：朝凪商事","申込日：2026-12-15"],
+    "006":["会社名称：夕波開発","申込日：2026-12-16"]
+  },
+  "results":[
+    {"id":"001","decision":"OK","state":"completed","rule":"R2","evidence":{"page":2,"quote":"申込日：2026-12-10"},"reviewed":true},
+    {"id":"1","decision":"OK","state":"completed","rule":"R1","evidence":{"page":2,"quote":"申込日：2026-12-11"},"reviewed":true},
+    {"id":"003","decision":"OK","state":"timeout","rule":"R2","evidence":null,"reviewed":false},
+    {"id":"004","decision":"NG","state":"completed","rule":"R2","evidence":{"page":2,"quote":"申込日：空欄"},"reviewed":true},
+    {"id":"005","decision":"OK","state":"completed","rule":"R2","evidence":{"page":1,"quote":"申込日：2026-12-15"},"reviewed":true},
+    {"id":"006","decision":"OK","state":"completed","rule":"R2","evidence":{"page":2,"quote":"申込日：2026-12-16"},"reviewed":false}
+  ]
+}
