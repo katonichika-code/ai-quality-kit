@@ -10,9 +10,13 @@
 
 ## ローカル検査
 Python 3.10+ 標準ライブラリで `python -m unittest discover -s tests -v`。
+任意の横断改修用の受入報告照合: `python tools/check_redesign_evidence.py contract.json report.json --root <承認済み証跡ディレクトリ>`。申告と証跡ファイルの整合のみを検査し、実際のテストや品質判断・承認を代替しない。
 `python tools/repo_map.py <対象フォルダ>` はファイル構造の候補を表示する。ファイル本文は読まない。パス名に機密が含まれる場合もあるため出力は社内限定とし、秘密等の完全な除外やGit管理対象の網羅は保証しない。
-Playwright Python と許可された Chromium がある場合のみ、`python tools/browser_probe.py http://127.0.0.1:8000 --output <社内保存先> --chromium <実行ファイル>`。隔離済み・破棄可能な合成アプリのみで実行。ローカル URL の GET/HEAD に限定し、WebSocketを拒否する。GETにも副作用があり、読み取り専用・通信遮断・安全性を保証しない。OSのネットワーク制御とサンドボックスを優先。スナップショットには画面内容が含まれるため社内限定。
+Playwright Python と許可された Chromium がある場合のみ、`python tools/browser_probe.py http://127.0.0.1:8000 --output <社内保存先> --chromium <実行ファイル>`。既定幅390/768/1280px、`--widths 320,768,1440` 等で変更可能。初期画面の全景と表示領域を撮影する。隔離済み・破棄可能な合成アプリのみで実行。ローカル URL の GET/HEAD に限定し、WebSocketを拒否する。GETにも副作用があり、読み取り専用・通信遮断・安全性を保証しない。OSのネットワーク制御とサンドボックスを優先。スナップショットには画面内容が含まれるため社内限定。
 
 ## 設計・開発の参照資産（v0.3）
 新規UI・共通部品改修・複数画面の不統一時に、必要なデザインシステムから案件固有の基準を選び、実装とレビューへつなぐ参照資料を追加。小修正は既存基準を優先する。社用Claude Codeでの改善効果は未測定。
 必要なときにスキル内の業務分析、UX、開発・AI品質、架空の一貫した設計実例を参照。examples/reference-review-workspace は独立した動作型設計見本。評価対象 examples/synthetic-doccheck と用途を分ける。
+
+## 横断再設計の試行追加（2026-12-28）
+[実行手順](.claude/skills/app-quality/references/redesign-workflow.md) と [統合判断](docs/REDESIGN_RESEARCH_20261228.md)。個別案件の受入条件を実行可能なテストへ接続し、変更前後の証拠と結論を分ける。基盤の実務品質向上・自動起動は未実証。小修正では不要な工程や報告を増やさない。
