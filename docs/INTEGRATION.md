@@ -2,7 +2,8 @@
 ## 先に社用側で調べる
 利用可能なClaude Codeバージョン、VS Code拡張、Skills、Subagents、既存CLAUDE.md、組織管理設定、既存手順・知識、テスト/ブラウザ/Studio、権限・ネットワーク・保管先。公開仕様と実際の利用可否を分ける。調査に不要な秘密や顧客情報は開かない。
 ## 導入方法の選択
-- 仮の検証プロジェクトで .claude/skills/app-quality と .claude/skills/quality-review をディレクトリごと導入。最初は /app-quality または /quality-review を明示して確認。
+- 仮の検証プロジェクトで .claude/skills/app-quality、.claude/skills/quality-review、.claude/skills/japanese-writing-review を必要に応じディレクトリごと導入。文章スキルは /japanese-writing-review で明示起動し、文書品質の比較試験を行う。最初は /app-quality または /quality-review を明示して確認。
+- 文章推敲だけなら文章スキル単体で使用できる。既存の文章スキルと重複する場合は併用を強制せず、意味の保持と読み手の理解を比較して選ぶ。コピー補助は3スキルを対象とする。
 - 試験後は説明文に基づく自動選択が利用可能なら、短い依頼から実際に起動するか確認。設定や既存instructionsが競合する場合は調整し、不要なルールを常時コンテキストに加えない。
 - 読み取り専用のreviewer agentを必要な場合にだけ導入。組織設定で別セッションが利用不可の場合は、手動で別セッションを使う。ツール制約・環境の隔離は実環境で確認。エージェントの設定はセキュリティ境界そのものではない。
 - v0.1導入済みの場合は改訂差分を検査して置き換えるか、既存ルールに統合。既存設定は無断上書きしない。
