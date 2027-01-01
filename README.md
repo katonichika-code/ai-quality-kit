@@ -17,5 +17,7 @@ Playwright Python と許可された Chromium がある場合のみ、`python to
 新規UI・共通部品改修・複数画面の不統一時に、必要なデザインシステムから案件固有の基準を選び、実装とレビューへつなぐ参照資料を追加。小修正は既存基準を優先する。社用Claude Codeでの改善効果は未測定。
 必要なときにスキル内の業務分析、UX、開発・AI品質、架空の一貫した設計実例を参照。examples/reference-review-workspace は独立した動作型設計見本。評価対象 examples/synthetic-doccheck と用途を分ける。
 
-## 開発事例
-[実践教材の入口](case-studies/README.md) ｜ [汎用チェックの失敗を再現する](case-studies/recurring-document-check/RUN.md)
+## 開発過程を検証する
+[開発事例の索引](case-studies/INDEX.md) から、[法人営業RM資格試験](case-studies/rm-exam/README.md) の旧版・改善版、失敗の再現、合成データによる比較、未解決事項を確認できます。
+
+[汎用チェックAI](case-studies/recurring-document-check/README.md) では、差替え後の誤継承や異種202項目の確認を[旧版と改善版で再現](case-studies/recurring-document-check/RUN.md)できます。

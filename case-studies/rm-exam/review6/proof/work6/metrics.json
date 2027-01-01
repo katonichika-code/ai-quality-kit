@@ -1,0 +1,81 @@
+[
+  {
+    "mode": 4,
+    "requests": 0,
+    "reissued": 0,
+    "initialMissing": [],
+    "rounds": [
+      {
+        "ver": 1,
+        "points": 24,
+        "quotes": 22,
+        "memos": 12,
+        "support": 0,
+        "approvals": 12
+      },
+      {
+        "ver": 2,
+        "points": 12,
+        "quotes": 10,
+        "memos": 12,
+        "support": 0,
+        "approvals": 12
+      }
+    ]
+  },
+  {
+    "mode": 5,
+    "requests": 24,
+    "reissued": 12,
+    "initialMissing": [],
+    "rounds": [
+      {
+        "ver": 1,
+        "points": 1,
+        "quotes": 1,
+        "memos": 12,
+        "support": 0,
+        "approvals": 12
+      },
+      {
+        "ver": 2,
+        "points": 12,
+        "quotes": 10,
+        "memos": 12,
+        "support": 0,
+        "approvals": 12
+      }
+    ]
+  },
+  {
+    "mode": 6,
+    "requests": 12,
+    "reissued": 0,
+    "initialMissing": [
+      "1",
+      "3",
+      "5",
+      "8",
+      "10",
+      "11"
+    ],
+    "rounds": [
+      {
+        "ver": 1,
+        "points": 1,
+        "quotes": 1,
+        "memos": 12,
+        "support": 5,
+        "approvals": 12
+      },
+      {
+        "ver": 2,
+        "points": 12,
+        "quotes": 10,
+        "memos": 12,
+        "support": 0,
+        "approvals": 12
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  a: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: false,
+    accepted: 24
+  },
+  b: { error: '採点依頼または版が一致しません' }
+}

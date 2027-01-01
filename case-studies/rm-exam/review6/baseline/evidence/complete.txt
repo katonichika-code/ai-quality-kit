@@ -1,0 +1,63 @@
+old/RM-Exam.html: OK
+P0-1 expected B unchanged; actual B A変更 2
+P0-2 expected no conflict; actual 他の画面で更新されました。再読込してください
+P0-3 expected exception list; actual pending 24 1 
+P0-4 expected no warning; actual [ '数値の増減方向を確認' ]
+P0-5 expected intact; actual セル内改行・タブは展開できません
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+PASS blank sentinel with whitespace
+PASS changed text, retained quote, original version
+PASS new batch must not erase pending manual correction
+PASS store read-only & optimistic locking, synthetic tx
+PASS legacy overwrite reproduced
+PASS other exam
+PASS old exam rev
+PASS old question
+PASS old template after same-title prompt revision
+PASS equal titles reordered by ID, leading zero and multiline
+PASS duplicate template key rejected
+PASS file in flight across exam change
+PASS manual save invalidates pending response
+PASS block export after corruption answer version
+PASS block export after corruption question version
+PASS block export after corruption text
+PASS block export after corruption marks
+PASS block export after corruption missing
+PASS block export after corruption duplicate
+PASS block export after corruption rubric same version
+16/16
+PASS JS → Python mock transport → JS, manual decision required 24
+PASS variable ID order, 0/2/4/6/8/10, quotes, binding, key exclusion
+PASS rejected missing
+PASS rejected duplicate
+PASS rejected wrong ID
+PASS rejected bool
+PASS rejected gap
+PASS rejected bad quote
+PASS rejected absent quote
+PASS rejected no reason
+PASS rejected wrong flag
+PASS rejected other fields
+PASS rejected duplicate answer
+PASS rejected bad version
+PASS rejected wrong qid
+PASS rejected dup criteria
+PASS mixed batch and blank exclusion
+PASS author
+PASS rejected duplicate levels
+PASS invalid JSON
+PASS invalid JSON
+PASS sample hold and correction, 24 approvals
+PASS 500 old versions retained, 1000 unaffected answers identical, modified criterion cleared, unmodified marks retained by ID, release blocked until reapproval
+PASS 12 participants, 24 unique answers, full scores, versions, 96 marks & quotes, original proposal and correction
+PASS 500 participants, leading zeros, 1500 answers, multiline/tab preservation, 2500 marks, 3 questions (reordered), 6 levels, version and all totals
+{'plain.xlsx': {'changes': [['B', '費率', -2], ['C', '検証', 2], ['F', '費率', -1]], 'validation_cells': 0, 'item_flags': 0}, 'improved.xlsx': {'changes': [['B', '費率', -2], ['C', '検証', 2], ['F', '費率', -1]], 'validation_cells': 12, 'item_flags': 12}, 'blind_matches': 6, 'candidate_matches': 3}
+{"changes":[["B","費率",-2],["C","検証",2],["F","費率",-1]],"methods":{"plain.xlsx":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":0,"memo":0,"approve":0},"matches":{"items":12,"cases":6}},"improved.xlsx":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":0,"memo":0,"approve":0},"matches":{"items":12,"cases":6}},"manual":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":7,"autoClear":0,"memo":0,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}},"candidate":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":3,"quote":1,"autoClear":2,"memo":3,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}},"second":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":0,"quote":0,"autoClear":0,"memo":0,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}}},"initial":{"items":9,"cases":3}}

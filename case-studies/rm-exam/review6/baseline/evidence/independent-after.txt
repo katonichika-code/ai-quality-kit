@@ -1,0 +1,13 @@
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+PASS blank sentinel with whitespace
+PASS changed text, retained quote, original version
+PASS new batch must not erase pending manual correction
+PASS store read-only & optimistic locking, synthetic tx

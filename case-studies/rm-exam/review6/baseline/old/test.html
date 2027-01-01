@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><style>body{margin:0}iframe{border:none}pre{white-space:pre-wrap}</style><pre id="log"></pre><iframe id="run" width="1366" height="768"></iframe><script>
+const log=document.querySelector('pre'),frame=document.querySelector('iframe'),print=x=>log.textContent+=JSON.stringify(x)+'\n',yes=(v,m)=>{if(!v)throw Error(m)}
+async function test(size,mode,count,screen=''){
+let tag='?qa'+Math.random(),load=()=>new Promise(res=>{frame.onload=res;frame.src='app/'+tag});frame.width=size;frame.height=size==1366?768:1080;await load()
+let w=frame.contentWindow,d=w.document,find=t=>[...d.querySelectorAll('button')].find(x=>x.textContent.trim()===t),click=t=>{let a=find(t);yes(a&&!a.disabled,'missing '+t+' '+d.body.innerText.slice(-180));a.click()},fill=(el,v)=>{el.value=v;el.dispatchEvent(new w.Event('input',{bubbles:true}))},data=()=>JSON.parse(localStorage.getItem('rm.office.4'+tag)).list[0],metrics={click:0,input:0},listen=()=>{d.addEventListener('click',()=>metrics.click++);d.addEventListener('input',()=>metrics.input++)};listen()
+if(screen==='home')return
+click('問題と採点基準から始める')
+if(screen==='author'||screen==='diff'||mode==='ppt'){click('問題・基準を編集');let f=new w.File([await(await fetch('app/sample.pptx')).blob()],'sample.pptx');await w.ppt(f);if(screen==='author')return;click('変更内容を確認');if(screen==='diff')return;click('保存する');yes(data().qs[0].cs.length===3,'ppt');print(['PPT',data().qs[0].src]);return}
+click('答案の取込');click('見本の12名を入力');for(let id of ['ids','paste']){let a=d.getElementById(id);a.value=a.value.split('\n').slice(0,count).join('\n')}
+if(screen==='error'){d.getElementById('ids').value='X';click('名簿と照合して追加');return}
+click('名簿と照合して追加');let prep={...metrics};metrics={click:0,input:0};click('一括で案を表示')
+if(screen==='review')return
+if(screen==='blank'){w.go(3,0,1,0);return}
+if(screen==='long'||screen==='paper'){let a=data();let db=JSON.parse(localStorage.getItem('rm.office.4'+tag));db.list[0].people[0].texts[0]=a.people[0].texts[0].repeat(9);db.list[0].people[1].texts[0]='［白紙］';localStorage.setItem('rm.office.4'+tag,JSON.stringify(db));await load();if(screen==='long')frame.contentDocument.querySelector('summary').click();else frame.contentWindow.go(3,0,1,0);return}
+if(mode==='横断')click('項目ごとに比較')
+if(screen==='multi')return
+if(mode==='横断')click('検証の設計')
+let rule=d.querySelectorAll('.rule')[mode==='横断'?0:2];rule.querySelectorAll('button')[1].click();fill(d.querySelector('[aria-label="根拠 3"]'),w.fixture.people[0].evidence[0][2])
+if(mode==='横断')click('全項目を確認')
+click('保留');yes(data().people[0].g[0].state==='保留','hold');await load();w=frame.contentWindow;d=w.document;listen();yes(data().i===1&&data().people[0].g[0].s[2]===1,'reload');for(let j=1;j<count;j++)click('確定して次へ')
+if(screen==='hold')return
+click('保留に戻る');click('確定して次へ');click('次の未採点へ')
+for(let j=0;j<count;j++)click('確定して次へ')
+click('結果を見る');let grading={...metrics};metrics={click:0,input:0}
+let file;let real=w.download;w.download=(b,name)=>{file=b;if(screen==='result')real(b,name)};click('Excelで出力');let r=await w.readBook(file),a=data(),diff=0,quotes=0
+yes(r.length===count+1,'row count');for(let [j,p] of a.people.entries()){let ref=w.fixture.people[j];yes(p.id===r[j+1][0]&&Number(r[j+1][3])===ref.marks.flat().reduce((a,b)=>a+b,0),'total');p.g.forEach((g,n)=>{yes(g.state==='確定'&&g.v===1,'state');g.s.forEach((x,h)=>{diff+=x!==ref.marks[n][h];quotes+=g.z[h]!==ref.evidence[n][h]})})}
+print({size,mode,count,prep,grading,output:metrics,diff,quotes,rows:r.slice(1)});yes(!diff&&!quotes,'mismatch')
+if(screen==='result')return
+let p=a.people[0],bad=structuredClone(p);bad.g[0].z.fill('粗');bad.g[0].memo='確認しました';let blocked=false;try{w.validate(bad,0)}catch{blocked=true}yes(blocked,'one char')
+let tests=[];for(let kind of ['全文','重複','無関係','反転','版','対象','欠落','白紙']){let r=structuredClone(p),g=r.g[0];if(kind==='全文')g.z[0]=p.texts[0];if(kind==='重複')g.z[1]=g.z[0];if(kind==='無関係')g.z[0]='記載のない語';if(kind==='反転')r.texts[0]+='上がった';if(kind==='版')g.v++;if(kind==='対象')g.id='X';if(kind==='欠落')g.s.pop();if(kind==='白紙')r.texts[0]='［白紙］';let failed=false;try{w.validate(r,0)}catch{failed=true}yes(failed,kind);tests.push(kind);if(kind==='重複'){g.memo='同じ文が複数の条件を含む';w.validate(r,0)}}print(tests)
+let other=JSON.stringify(a.people.slice(1)),second=JSON.stringify(a.people[0].g[1]);w.confirm=()=>true;w.go(3,0,0,0);w.resetRange(false);yes(JSON.stringify(data().people.slice(1))===other&&JSON.stringify(data().people[0].g[1])===second,'unrelated');print('scope OK')
+}
+async function start(){let s=new URLSearchParams(location.search).get("screen");if(s){log.hidden=true;await test(s.includes('wide')?1920:1366,s.includes('multi')?'横断':'連続',12,s.split('-')[0]);return}
+for(let mode of ['連続','横断','ppt'])await test(1366,mode,3);await test(1920,'連続',12);print('PASS')}
+start().catch(x=>{log.hidden=false;print(x.stack)})
+</script>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><pre id="report"></pre><iframe src="app/?alt" width="1366" height="768"></iframe><script>
+let f=document.querySelector('iframe'),log=x=>report.textContent+=JSON.stringify(x)+'\n';f.onload=async()=>{try{
+let w=f.contentWindow,d=w.document,ck=s=>{let b=[...d.querySelectorAll('button')].find(x=>x.textContent===s);if(!b||b.disabled)throw Error(s);b.click()},get=id=>d.getElementById(id),assert=(b,m)=>{if(!b)throw Error(m)}
+w.create(2);ck('問題・基準を編集');await w.ppt(new w.File([await(await fetch('app/sample.pptx')).blob()],'例.pptx'));ck('変更内容を確認');ck('保存する');w.go(0,1,0,0);w.draft();w.changeRows(3);w.changeRows(2);get('max0').value=3;ck('変更内容を確認');ck('保存する');ck('答案の取込');get('ids').value='001\n002';get('paste').value='001\t粗利率は低下。小麦高。比較する。\t余力6。受注が減少。\n002\t［白紙］\t［白紙］';ck('名簿と照合して追加')
+let file;w.download=b=>file=b;for(let n=0;n<2;n++){w.go(3,n,0,0);let z=n?['余力6。','受注が減少。']:['粗利率は低下。','小麦高。','比較する。'];z.forEach((v,h)=>{w.pick(0,h,n?[3,2][h]:[4,3,3][h]);w.set(0,h,'z',v)});w.confirmOne(0);z.forEach((_,h)=>w.pick(1,h,0));w.confirmOne(1)}
+ck('結果と分析');ck('Excelで出力');let r=await w.readBook(file);log(r);assert(+r[1][3]===15&&+r[2][3]===0,'total');log('PASS 3+2／10+5')
+w.go(0,0,0,0);w.draft();get('max0').value=3;ck('変更内容を確認');ck('保存する');let a=JSON.parse(localStorage.getItem('rm.office.4?alt')).list.at(-1);assert(a.qs[0].history.at(-1).marks[0].g.s[0]===4&&a.people[0].g[1].state==='確定'&&a.people[0].g[0].state==='確認待ち'&&a.people[0].g[0].s.join()===' ,3,3'.trim(),'revision');log('revision PASS')
+}catch(x){log(x.stack)}}</script>

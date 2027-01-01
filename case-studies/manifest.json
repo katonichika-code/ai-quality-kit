@@ -1,1 +1,53 @@
-{"version":1,"cases":[{"id":"recurring-document-check","root":"recurring-document-check","pathsRelativeTo":"root","start":"README.md","state":"CURRENT.md","history":"HISTORY.md","decisions":"DECISIONS.md","design":"DESIGN.md","assignment":"TASK.md","run":"RUN.md","replay":"replay.py","failures":"FAILURES.md","requirements":["audit/requirements.csv","phase2/docs/acceptance.md"],"sources":["v1","v2","audit/prior-audit/source","phase2/app"],"evidence":["audit/evidence","phase2/proof"],"checksums":"SHA256SUMS","data":"synthetic","status":"prototype"}]}
+{
+  "schemaVersion": 1,
+  "relativeTo": "case-studies/",
+  "cases": [
+    {
+      "id": "rm-exam",
+      "title": "法人営業RM資格試験",
+      "status": "synthetic-evaluation",
+      "entry": "rm-exam/README.md",
+      "resume": "rm-exam/STATUS.md",
+      "timeline": "rm-exam/TIMELINE.md",
+      "briefs": "rm-exam/BRIEFS.md",
+      "design": "rm-exam/DESIGN.md",
+      "decisions": "rm-exam/DECISIONS.md",
+      "run": "rm-exam/RUN.md",
+      "tests": "rm-exam/verify.sh",
+      "failures": "rm-exam/FAILURES.md",
+      "evidence": "rm-exam/replay.txt",
+      "integrity": "rm-exam/SHA256SUMS",
+      "transfer": "cross-case/rm-exam.md",
+      "versions": [
+        "rm-exam/history/legacy_reference/dist/index.html",
+        "rm-exam/history/12_source/dist/index.html",
+        "rm-exam/exam/RM-Exam.html",
+        "rm-exam/review6/baseline/RM-Office.html",
+        "rm-exam/review6/RM-Review6.html"
+      ]
+    },
+    {
+      "id": "recurring-document-check",
+      "title": "汎用チェックAI",
+      "status": "synthetic-evaluation",
+      "entry": "recurring-document-check/README.md",
+      "resume": "recurring-document-check/CURRENT.md",
+      "timeline": "recurring-document-check/HISTORY.md",
+      "briefs": "recurring-document-check/BRIEF.md",
+      "design": "recurring-document-check/DESIGN.md",
+      "decisions": "recurring-document-check/DECISIONS.md",
+      "run": "recurring-document-check/RUN.md",
+      "tests": "recurring-document-check/replay.py",
+      "failures": "recurring-document-check/FAILURES.md",
+      "evidence": "recurring-document-check/replay.txt",
+      "integrity": "recurring-document-check/SHA256SUMS",
+      "transfer": "cross-case/recurring-document-check.md",
+      "versions": [
+        "recurring-document-check/v1/Sashie.html",
+        "recurring-document-check/v2/SashieFlow.html",
+        "recurring-document-check/audit/prior-audit/source/SashieFlow.html",
+        "recurring-document-check/phase2/app/index.html"
+      ]
+    }
+  ]
+}

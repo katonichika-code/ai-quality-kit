@@ -1,0 +1,9 @@
+{"mode":"split","clicks":2,"inputs":1,"updated":1}
+{"mode":"focus","clicks":3,"inputs":1,"updated":1}
+{"mode":"one","clicks":2,"inputs":1,"select":0,"othersUnchanged":23}
+{"mode":"pair","clicks":2,"inputs":1,"select":0,"othersUnchanged":23}
+{"mode":"item","clicks":3,"inputs":1,"select":1,"othersUnchanged":23}
+{"mode":"risk","clicks":2,"inputs":1,"select":0,"othersUnchanged":23}
+{"analysis":"item","clicks":2,"inputs":0}
+{"analysis":"row","clicks":1,"inputs":0}
+"PASS"
