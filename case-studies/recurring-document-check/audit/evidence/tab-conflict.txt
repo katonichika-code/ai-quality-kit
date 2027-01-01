@@ -1,0 +1,6 @@
+1 AXWebArea Description: Sashie Flow | チェック業務, URL: 127.0.0.1:4173/
+	2 container 127.0.0.1:4173 says
+		3 text 他タブでの変更または容量不足のため、最後の保存状態に戻します。
+		4 button OK
+
+The focused UI element is 4 button OK

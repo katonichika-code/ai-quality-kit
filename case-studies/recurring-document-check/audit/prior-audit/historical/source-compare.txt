@@ -1,0 +1,1 @@
+配信checkoutと配布版の比較: ['studio.js', 'engine.js', 'ui.html', 'app.js', 'logic.js', 'flow.js', 'catalog.js', 'planner.js', 'studio.html', 'theme.html', 'clause.js', 'rows.js'] 同一。build.pyのみ出力先差。HTML SHA一致。

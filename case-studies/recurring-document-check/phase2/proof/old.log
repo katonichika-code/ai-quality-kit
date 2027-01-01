@@ -1,0 +1,31 @@
+1,2 [{"rule":{"id":"M","label":"数量","type":"照合","a":"A#数量","b":"B#数量","important":true},"auto":{"status":"適合","reason":"両方とも「3」です","evidence":[{"name":"A","quote":"数量：3"},{"name":"B","quote":"数量：3"}]},"human":{"value":"適合","note":"同じ箱単位","who":"担当"},"changed":false,"before":"適合"}] true
+3 承認済の記載なし 適合 false
+3 無効（旧版では有効） 適合 false
+3 氏名：記入予定 適合 false
+4 [ '適合', '対象外' ]
+再鑑に回す 担当者 一次 ／ 全 2 項目のうち通常適合 2 件は自動集計です。
+修正依頼の下書き 未判断の候補を含みます。不要な記載を削除してご利用ください。例 のご確認をお願いします。
+
+Z 規程
+候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください
+
+Y 画像
+X のテキストを確認してください
+
+同じファイル名での再提出をお願いします。
+7 previous browser Browser tab: 1274489578, Title: "Sashie Flow | チェック業務", URL: "http://127.0.0.1:4173/".
+1 AXWebArea Description: Sashie Flow | チェック業務, URL: 127.0.0.1:4173/
+	2 container 127.0.0.1:4173 says
+		3 text 他タブでの変更または容量不足のため、最後の保存状態に戻します。
+		4 button OK
+
+The focused UI element is 4 button OK
+8 202 Set(1) { '上限 100 false ' }
+9 source calls [
+  [ 'engine.js', false ],
+  [ 'app.js', false ],
+  [ 'clause.js', false ],
+  [ 'studio.js', false ],
+  [ 'flow.js', false ]
+]
+5 [ [ '金額', '100' ] ]

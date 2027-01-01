@@ -25,6 +25,29 @@
         "rm-exam/review6/baseline/RM-Office.html",
         "rm-exam/review6/RM-Review6.html"
       ]
+    },
+    {
+      "id": "recurring-document-check",
+      "title": "汎用チェックAI",
+      "status": "synthetic-evaluation",
+      "entry": "recurring-document-check/README.md",
+      "resume": "recurring-document-check/CURRENT.md",
+      "timeline": "recurring-document-check/HISTORY.md",
+      "briefs": "recurring-document-check/BRIEF.md",
+      "design": "recurring-document-check/DESIGN.md",
+      "decisions": "recurring-document-check/DECISIONS.md",
+      "run": "recurring-document-check/RUN.md",
+      "tests": "recurring-document-check/replay.py",
+      "failures": "recurring-document-check/FAILURES.md",
+      "evidence": "recurring-document-check/replay.txt",
+      "integrity": "recurring-document-check/SHA256SUMS",
+      "transfer": "cross-case/recurring-document-check.md",
+      "versions": [
+        "recurring-document-check/v1/Sashie.html",
+        "recurring-document-check/v2/SashieFlow.html",
+        "recurring-document-check/audit/prior-audit/source/SashieFlow.html",
+        "recurring-document-check/phase2/app/index.html"
+      ]
     }
   ]
 }

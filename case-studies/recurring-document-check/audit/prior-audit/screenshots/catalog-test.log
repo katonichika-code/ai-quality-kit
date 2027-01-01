@@ -1,0 +1,13 @@
+PASS 申込書の受付 6
+PASS 請求書と発注書の照合 7
+PASS 委託契約の審査 4
+PASS 投資報告の点検 202
+PASS 設備融資の資金使途 8
+PASS 為替予約の約定照合 8
+PASS 出張経費の精算 8
+PASS 内部監査の是正確認 9
+PASS 製造ロットの品質検査 9
+PASS 損害保険の請求確認 8
+PASS 補助事業の実績報告 8
+PASS 工事仕様書の改訂比較 9
+{ tested: 280, manualDefinitions: 6, quotes: 534, revisionChecks: 3 }

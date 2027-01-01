@@ -1,0 +1,12 @@
+PASS initial independent IDs 202/202, unique
+PASS final independent IDs 202/202, unique
+PASS initial only S-489 non-fit
+PASS final 202 fit
+PASS only expected verdict changed
+PASS Excel = DOM all 202 x 14 cells (empty normalized)
+PASS JSON case/2 runs/finalized
+PASS JSON ID sequence matches DOM
+PASS 202 JSON values, quotes, docs v2, basis v1, case title, run 2, approver
+PASS A initial configured outcomes
+PASS A revised expected configured outcomes
+PASS A unchanged after B finalized and switch

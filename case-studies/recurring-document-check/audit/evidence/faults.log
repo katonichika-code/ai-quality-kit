@@ -1,0 +1,13 @@
+PASS baseline 202 ready expected= true actual= true
+PASS one missing output expected= false actual= false
+PASS one duplicate output, same row count expected= false actual= false
+PASS one missing output + rule expected= false actual= false
+PASS duplicate base ID refused expected= true actual= true
+PASS one stale rule version expected= false actual= false
+PASS one stale file version expected= false actual= false
+PASS coordinated tamper of base + results + snapshot (no independent immutable manifest) expected= true actual= true
+PASS inject one thrown processing error; explicit and no finalize expected= true actual= true
+PASS retry only failed, no duplication expected= true actual= true
+PASS reordered file lines preserve outcomes expected= true actual= true
+PASS duplicate field catches ambiguity expected= true actual= true
+PASS empty PDF text is read failure expected= true actual= true

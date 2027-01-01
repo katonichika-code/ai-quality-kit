@@ -1,0 +1,52 @@
+<style>
+.flow{background:#f5f6fa;color:#182440;font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;font-size:15px;--accent:#4841bd}
+.flow header{background:white;color:#1e2150;border-bottom:1px solid #e2e5ee;padding:0 3%;gap:44px}
+.flow strong{font-weight:750;letter-spacing:-.5px}.flow strong svg,.flow .link{color:var(--accent)}
+.flow header small{color:#697390!important}.flow nav button{color:#68708a;padding:22px 10px}
+.flow nav button:hover,.flow .tabs button:hover{background:#f8f8ff}
+.flow nav button.on,.flow .tabs button.on{color:#403bb4;box-shadow:inset 0 -3px #514aca}
+.flow main{padding:30px 3%;max-width:1560px}
+.flow .primary{background:#4b45c5;color:white;padding:10px 18px}
+.flow .primary:hover{background:#3830a1}
+.flow button:disabled{cursor:not-allowed}.flow button:not(.primary):hover{color:#4640bc;background:#eeefff}
+.flow .panel{border-color:#dfe3ed;box-shadow:0 2px 5px #30367805}
+.flow h1{font-size:25px;letter-spacing:.01em}.flow h2{font-size:19px}.flow h3{font-size:16px}
+.flow .muted,.flow small{color:#64708a}.flow button{font-size:14px}
+.flow .box{background:#f5f6fa}.flow .row{gap:10px}.flow .side,.flow .desk,.flow .aside{min-width:0}
+.rail{display:grid;grid-template-columns:minmax(242px,23%) 1fr;gap:26px;align-items:start}
+.flow .rail>.panel{margin:0}.flow .case{display:block;text-align:left;padding:20px 18px;border:0;border-top:1px solid #eaedf5;border-radius:0;width:100%;color:inherit;font-size:15px}
+.case.current{background:#f0f0ff;box-shadow:inset 4px 0 #5349c6}
+.case small{font-weight:400;margin-top:3px}.flow .case b{display:block;margin:6px 0 0}
+.line{display:flex;align-items:center;gap:12px;min-width:0}.flow .line>*{min-width:0}
+.flow .chip{font-size:12px;font-weight:600;border-radius:5px;padding:3px 8px;display:inline-block;white-space:nowrap}
+.purple{background:#eeedff;color:#4c43b6}
+.flow .meter{display:flex;gap:4px;flex:1}.meter i{height:7px;flex:1;background:#e6e8f0;border-radius:2px}.meter i.y{background:#188576}.meter i.p{background:#8580e2}
+.flow .summary{display:grid;grid-template-columns:1fr 1fr 1fr;background:white;padding:18px 0;margin-bottom:20px}
+.stat{padding:0 24px}.stat+.stat{border-left:1px solid #e6e8f0}.stat b{font-size:26px;line-height:1.4;margin-right:6px;font-weight:680;font-variant-numeric:tabular-nums}
+.flow .workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start}
+.flow .workspace>.panel{margin:0}
+.flow .paper{background:#f5f6fb;border:1px solid #e6e8ee;border-radius:8px;padding:16px;margin:18px 0}
+.flow .paper pre{background:white;border:1px solid #e0e4ef;box-shadow:0 2px 4px #34478809;border-radius:4px;padding:20px;line-height:2;color:#1b2947;margin-bottom:0;font-size:14px}
+.flow .paper b{font-size:14px}
+.flow .symbol{display:inline-flex;padding:9px;border-radius:9px;color:#4841bd;background:#eeedff}
+.flow .chain{padding:13px 0;border-bottom:1px solid #edf0f5}.flow .chain:last-child{border:0}
+.flow .chain small{font-size:12px}.flow .chain b{font-size:14px}
+.flow .tags{margin:12px 0 14px;display:flex;gap:8px;flex-wrap:wrap}
+.flow .tag{font-size:13px;padding:4px 9px;color:#48439e;background:#f1f1ff;border-radius:6px}
+.flow .tabs{margin:0 0 18px}.flow .tabs button{padding:10px 5px}.flow .line .push{flex:none}
+.flow summary{color:#4541ab}.flow label input[type=checkbox]{display:inline-block;accent-color:#4940bf;vertical-align:middle;margin:0 7px 0 0}
+.flow label:has(input[type=checkbox]){font-size:15px;color:#263555}
+.flow button.action{background:#f4f3ff;border:1px solid #deddfa;color:#4641a8}
+.flow .scroll th{position:sticky;top:0;z-index:1}.flow .scroll{max-height:62vh}
+.flow .meta{font:600 12px/1.6 ui-monospace,monospace;color:#68748e;letter-spacing:.04em}
+.flow .notice{border-left:3px solid #766fea;padding:12px 14px;background:#f5f4ff;font-size:14px;margin:12px 0}
+.flow .foot{font-size:12px;color:#606c85;margin:18px 0}.flow dialog{padding:26px}
+@media(max-width:1120px){.flow .workspace{grid-template-columns:1fr}.flow header{gap:22px}.flow .rail{gap:16px}.stat{padding:0 15px}}
+@media(max-width:800px){.flow .rail{display:block}.flow .side{display:none}.flow header{gap:6px;display:block;padding-top:12px}.flow nav button{padding:12px 5px}.flow main{padding-top:18px}.flow .stat{padding:0 10px}.flow .stat b{font-size:22px}.flow .stat small{font-size:12px}.flow .tabs{gap:9px}.flow .tabs button{font-size:13px}.flow h1{font-size:21px}.flow .row{gap:7px}.flow .summary{padding:13px 0}.flow .pad{padding:16px}.flow .desk .row .push{margin-left:0}}
+@media(min-width:801px){.compact{display:none}}
+</style>
+<style>
+.flow .case[hidden]{display:none}
+@media(min-width:1121px){.flow main{padding-top:20px}.flow .summary{padding:12px 0;margin-bottom:9px}.flow .tabs{margin-bottom:12px}.flow .workspace .pad{padding:20px}.flow .paper{margin:12px 0;padding:13px}.flow .paper pre{padding:15px;line-height:1.7;max-height:205px}.flow .workspace hr{margin:13px 0}.flow .workspace .tags{margin:8px 0}.flow .workspace .row{margin-bottom:12px}}
+</style>
+<style>.flow .workspace .paper{margin-bottom:6px}.flow .workspace .paper+small,.flow .workspace .paper+small+small{color:#413aa2;font-size:13px}.flow .workspace small{overflow-wrap:anywhere}.flow .workspace .row button{font-size:14px}.flow .workspace .row{gap:8px}.flow .paper pre{margin-top:8px}.flow .desk button{overflow-wrap:anywhere}</style>

@@ -1,0 +1,9 @@
+PASS A run 1 観測票.txt v 1 b1cb62d17fbf17ec39101c9bfe45d04f0a27a74adcc7d5b6615e10b9ec06cb32
+PASS A run 1 受入票.txt v 1 3b241d100cc980f4dbbf2d70c3d68e8745b71f94a6413df1ddeb518741d02aaa
+PASS A run 1 運用規則.txt v 1 de92ec21fa3938d76450c26a253b2f810d4e95884bddaf6d9062bbbf56bd5d32
+PASS A run 2 観測票.txt v 2 bd4649452ff817e8b518be6a128f1a7d0f5e17a64f457b0cccf62bc2467626fa
+PASS A run 2 受入票.txt v 1 3b241d100cc980f4dbbf2d70c3d68e8745b71f94a6413df1ddeb518741d02aaa
+PASS A run 2 運用規則.txt v 1 de92ec21fa3938d76450c26a253b2f810d4e95884bddaf6d9062bbbf56bd5d32
+PASS A run 2 校正票.txt v 1 26642932becb34eb8364d82e6b2f8404c68eb0fc86156f37eb6260b7f2027935
+PASS B run 1 測定台帳.txt v 1 87ca514650af134fadb396f98d1598dffe50ee30dcec329d941fae7a290b6d2d
+PASS B run 2 測定台帳.txt v 2 fdf047434dc2fec02ed6cfae92301a3138b37b192419f6583bdacb7191d37108
