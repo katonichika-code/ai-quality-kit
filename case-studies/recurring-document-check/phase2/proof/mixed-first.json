@@ -1,0 +1,4261 @@
+[
+  {
+    "id": "Q001",
+    "auto": {
+      "status": "不備",
+      "reason": "報告書#項目1 が空欄です",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目1："
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q002",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目2：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q003",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q004",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目4：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q005",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目5：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q006",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q007",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目7：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q008",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目8：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q009",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q010",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目10：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q011",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目11：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q012",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q013",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目13：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q014",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目14：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q015",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q016",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目16：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q017",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目17：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q018",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q019",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目19：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q020",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目20：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q021",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q022",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目22：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q023",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目23：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q024",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q025",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目25：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q026",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目26：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q027",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q028",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目28：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q029",
+    "auto": {
+      "status": "要確認",
+      "reason": "記載があります。仮の値や無効な記載でないか確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目29：登録"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q030",
+    "auto": {
+      "status": "適合",
+      "reason": "報告書 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q031",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目31：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q032",
+    "auto": {
+      "status": "不備",
+      "reason": "2027-02-09 は期限超過です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目32：2027-02-09"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q033",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目33：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q034",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目34：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q035",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目35：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q036",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目36：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q037",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目37：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q038",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目38：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q039",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目39：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q040",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目40：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q041",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目41：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q042",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目42：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q043",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目43：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q044",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目44：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q045",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目45：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q046",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目46：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q047",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目47：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q048",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目48：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q049",
+    "auto": {
+      "status": "適合",
+      "reason": "「2027-01-03」は日付の形式に一致します",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目49：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q050",
+    "auto": {
+      "status": "適合",
+      "reason": "2027-01-03 は期限内です。期限 2027-01-31",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目50：2027-01-03"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q051",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目51：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q052",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目52：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材52：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属52：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q053",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目53：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q054",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目54：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材54：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属54：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q055",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目55：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q056",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目56：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材56：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属56：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q057",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目57：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q058",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目58：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材58：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属58：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q059",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目59：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q060",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目60：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材60：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属60：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q061",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目61：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q062",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目62：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材62：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属62：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q063",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目63：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q064",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目64：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材64：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属64：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q065",
+    "auto": {
+      "status": "不備",
+      "reason": "記載値 101 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目65：101"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q066",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目66：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材66：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属66：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q067",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目67：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q068",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目68：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材68：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属68：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q069",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目69：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q070",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目70：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材70：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属70：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q071",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目71：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q072",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目72：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材72：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属72：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q073",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目73：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q074",
+    "auto": {
+      "status": "適合",
+      "reason": "70 ＋ 10 ＝ 80",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目74：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "部材74：70"
+        },
+        {
+          "name": "報告書",
+          "quote": "付属74：10"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q075",
+    "auto": {
+      "status": "適合",
+      "reason": "記載値 80 ／ 上限 100（境界値を含む）",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目75：80"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q076",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目76：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目76：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q077",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目77：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目77：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q078",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目78：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目78：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q079",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目79：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目79：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q080",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目80：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目80：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q081",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目81：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目81：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q082",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目82：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目82：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q083",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目83：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目83：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q084",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目84：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目84：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q085",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目85：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目85：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q086",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目86：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目86：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q087",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目87：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目87：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q088",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目88：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目88：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q089",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目89：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目89：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q090",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目90：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目90：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q091",
+    "auto": {
+      "status": "不備",
+      "reason": "「30」と「31」が一致しません",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目91：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目91：31"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q092",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目92：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目92：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q093",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目93：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目93：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q094",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目94：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目94：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q095",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目95：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目95：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q096",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目96：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目96：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q097",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目97：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目97：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q098",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目98：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目98：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q099",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目99：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目99：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q100",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目100：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目100：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q101",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目101：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目101：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q102",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目102：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目102：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q103",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目103：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目103：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q104",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目104：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目104：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q105",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目105：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目105：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q106",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目106：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目106：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q107",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目107：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目107：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q108",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目108：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目108：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q109",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目109：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目109：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q110",
+    "auto": {
+      "status": "要確認",
+      "reason": "関連する「項目91」が異なります。対象を確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目110：30"
+        },
+        {
+          "name": "受領票",
+          "quote": "項目110：30"
+        },
+        {
+          "name": "報告書",
+          "quote": "単位：個"
+        },
+        {
+          "name": "報告書",
+          "quote": "対象者：合成研究所"
+        },
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        },
+        {
+          "name": "受領票",
+          "quote": "対象者：合成研究所"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q111",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査111 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q112",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q113",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査113 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q114",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q115",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査115 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q116",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q117",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査117 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q118",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q119",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査119 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q120",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q121",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査121 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q122",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q123",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査123 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q124",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q125",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査125 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q126",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q127",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査127 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q128",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q129",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査129 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q130",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q131",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査131 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q132",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q133",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査133 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q134",
+    "auto": {
+      "status": "適合",
+      "reason": "受領票 を受領しました。内容の妥当性は別途確認してください",
+      "evidence": [
+        {
+          "name": "受領票",
+          "quote": "単位：個"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q135",
+    "auto": {
+      "status": "対象外",
+      "reason": "追加検査135 に該当しません",
+      "evidence": []
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q136",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目136：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q137",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目137：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q138",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目138：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q139",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目139：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q140",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目140：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q141",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目141：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q142",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目142：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q143",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目143：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q144",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目144：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q145",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目145：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q146",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目146：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q147",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目147：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q148",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目148：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q149",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目149：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q150",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目150：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q151",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目151：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q152",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目152：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q153",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目153：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q154",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目154：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q155",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目155：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q156",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目156：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q157",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目157：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q158",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目158：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q159",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目159：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q160",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目160：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q161",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目161：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q162",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目162：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q163",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目163：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q164",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目164：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q165",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目165：承認済の記載なし"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q166",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目166：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q167",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目167：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q168",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目168：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q169",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目169：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q170",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目170：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q171",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目171：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q172",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目172：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q173",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目173：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q174",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目174：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q175",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目175：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q176",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目176：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q177",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目177：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q178",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目178：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q179",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目179：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q180",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目180：旧版では有効。改訂後は例外。"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q181",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目181：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q182",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目182：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q183",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目183：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q184",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目184：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q185",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目185：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q186",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目186：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q187",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目187：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q188",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目188：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q189",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目189：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q190",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目190：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q191",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目191：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q192",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目192：別紙の青字と照合"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q193",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目193：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q194",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目194：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q195",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目195：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q196",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目196：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q197",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目197：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q198",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目198：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q199",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目199：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q200",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目200：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q201",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目201：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  },
+  {
+    "id": "Q202",
+    "auto": {
+      "status": "要確認",
+      "reason": "候補の前後、例外と適用日を原本で確認してください。",
+      "evidence": [
+        {
+          "name": "報告書",
+          "quote": "項目202：責任者の承諾を確認"
+        }
+      ]
+    },
+    "human": null,
+    "changed": false,
+    "prior": ""
+  }
+]

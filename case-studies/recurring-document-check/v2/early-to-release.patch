@@ -1,0 +1,22 @@
+diff --git a/flow.js b/flow.js
+index 753e3a2..7e275c2 100644
+--- a/flow.js
++++ b/flow.js
+@@ -12,7 +12,7 @@ function flowHeader(i){
+ }
+ function selectFrom(list,id,v=0,change=''){return `<select class=wide id="${id}" onchange="${change}">${list.map((t,i)=>`<option value="${i}" ${i===v?'selected':''}>${esc(t)}</option>`).join('')}</select>`}
+ function lobby(idx=flow.index,t=0){window.scrollTo(0,0);
+- c=null;flow.index=idx;x=flow.cases[idx];auditProof(x);z=analyze(x);view=t;save();flowHeader(0)
++ delete db.open;c=null;flow.index=idx;x=flow.cases[idx];auditProof(x);z=analyze(x);view=t;save();flowHeader(0)
+  const {active,known,open,preview,waiting}=z
+  let a=known.covered.length,b=preview.covered.length-a
+  $('main').innerHTML=`<div class=rail><section class="side panel"><div class=pad><div class=row><h2>受付案件</h2><small>${flow.cases.length} 件</small>${btn('新規','begin()','push primary',4)}</div>
+@@ -220,7 +220,7 @@ function metrics(){
+ }
+ function logRows(){return [['番号','業務','状態','充足要件','採用資料','依頼回数','延べ宛先','依頼点数','取消点数'],...flow.cases.map(o=>[o.key,o.name,analyze(o).stage,analyze(o).known.covered.length,o.docs.filter(d=>d.valid).length,o.batches.length,o.batches.flatMap(b=>b.letters).length,o.batches.flatMap(b=>b.items).length,o.batches.flatMap(b=>b.items).filter(w=>w.cancel).length])]}
+ function logBook(){download('検証記録.xlsx',book(logRows()))}
+-lobby()
++if(db.open!=null&&db.cs[db.open])openCase(db.open);else lobby()
+ 
+ function proofPanel(d){
+  return relevant(x,d).map((n,i)=>{

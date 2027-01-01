@@ -1,0 +1,27 @@
+﻿ID,利用者と作業,出所・仮説,事前条件,操作・入力,期待結果と禁止結果,仕様を決めた時点の証拠,実装箇所,テスト名,実測結果,証拠パス,不足
+R01,管理者：任意業務を作る,初回§8/12・汎用性,新規基準,未知TSVのID・項目・方法を対応,元のID、全項目を保持、欠落重複禁止,v3 STATUS、厳密な事前時点不明,"studio.js:163–214,237–313",A/B UI,7/7と202/202を取り込み,evidence/A-mapping.jpg; B-mapping.jpg,非開発担当者・所要時間未評価
+R02,管理者：自然文/Excel基準を取り込む,初回§6A/8,元リストあり,Excel/文章列対応,未対応は手動、除外を通知,v3 README/STATUS、事前不明,studio.js:237–313,過去 ledger.py,過去記録あり、今回TSVのみ,prior-audit/09_TESTS.md,基準の意味・曖昧さ/回帰手順不足
+R03,受付：案件・必要書類を選ぶ,初回§5/9,基準v1,案件名・担当・書類,不足を別状態とし誤確定しない,初版STATUS、詳細事前不明,"app.js:46–74,116–157; engine.js:8–14",A UI,校正票不足、追加で適合,evidence/A-initial.json; A-revised.json,外部受領、実案件ID、書類IDなし
+R04,担当：適用条件を選ぶ,初回§4/8,条件あり,未選択/非該当,未選択拒否、対象外として保持,v3 STATUS、事前不明,"studio.js:69–75,316–328",A UI,未選択拒否・Z-06対象外,evidence/A-condition.jpg; A-initial.json,複合条件・例外自動判定なし
+R05,担当：必須欄と形式,初回§4,整形本文,空欄→修正,不備→適合/空欄を適合としない,初版STATUS、事前不明,"engine.js:15–33,60–87",A UI,K-81不備→適合,evidence/A-revised.json,意味上仮置き値・自由配置
+R06,担当：書類間照合,初回§4,2文書,会社・日付・数量・単位,異値矛盾、異単位の誤適合禁止,初版STATUS/今回期待、事前不明,engine.js:70–75,A UI,K-02/K-99矛盾→適合、M-70異単位でも適合,inputs/observatory.tsv; evidence/A-initial.json,単位別ルールを設定しない限り誤適合
+R07,担当：意味/規程・例外判断,初回§4/11,改訂日、例外本文,禁止語・例外,誤自動適合禁止、条件根拠提示,当初要求、v3 README,engine.js:52–64; clause.js; app.js/detail,A UI,専門判断1、禁止行のみ候補,evidence/A-clause.jpg; A-record.json,意味・改訂適用なし、LLM未接続
+R08,担当：画像・表・PDF,初回§7/11,PDF/画像,青字・取消線・スキャン,原本の視覚根拠、失敗別状態,要求あり、v3 READMEで範囲限定,app.js:123–137,PDF C / VM空テキスト / PDF.js隔離,UI入力途中で通信切断。実readDoc隔離：青字・取消線区別消失、画像本文空→読取失敗,inputs/blue-strike.pdf; scan.pdf; evidence/faults.log; evidence/pdf-probe.log,OCR/原本座標なし、実PDF試験未完
+R09,担当：202項目の網羅性,初回§7/10/12,独立202ID,実行と集計,欠損重複0、1件不備検出,初回要求、v3 STATUS,"app.js:30–45,177–180; studio.js:69–95",B UI+verify,202/202、S-489のみ不備,evidence/B-initial.json; readback.log,複数案件の大量処理未実装
+R10,担当：項目処理失敗と復旧,初回§6F/11,1件例外,故障注入→retry,明示、誤確定禁止、重複しない,v3 STATUS、事前不明,"app.js:26–45,115,177–180",VM1件故障,1処理失敗、valid false→true、202ユニーク,evidence/faults.log,UI部分失敗・中断・ジョブキュー未検証/未実装
+R11,管理者：母集団を確定,初回§11/今回4,独立計画,欠落/重複/版ずれ,検出して確定禁止,v3 STATUS、今回期待,app.js:177–180; studio.js:90–95,VM故障注入,単独欠落・重複拒否、基準+結果+履歴改変通過,evidence/faults.log,不可変の独立母集団/監査DBなし
+R12,担当：根拠を原文確認,初回§6C/7,原文あり,根拠候補クリック,正しい対象・原文・版。誤引用禁止,初版STATUS、具体事前不明,"app.js:26–28,193–195; studio.js:96–111,158",A/B UI,テキスト行根拠、202値一致,evidence/A-clause.jpg; B-record.json,真の位置/意味/OCRなし
+R13,担当：人の判断と理由,初回§6B/C,専門判断あり,異判定と理由,人と自動を区別、根拠必須,初版STATUS、事前不明,app.js detail/valid; studio.js:100–111,A タブ試験,理由入力後保存競合で拒否,evidence/tab-conflict.txt,単一タブの過去試験のみ、権限なし
+R14,担当：差戻しと再提出,初回§6D/9,不備・矛盾,依頼文→新旧差替,依頼文保存・版更新·旧版で確定禁止,初版STATUS、事前不明,app.js:138–164,A UI,依頼DL、同名上書き確認v2、再評価,outputs/A-request.txt; evidence/A-diff.jpg,送付/相手受領/追跡は人
+R15,担当：再実行差分,初回§6D/10/11,既存実行,B1行修正,変更1件、旧判定利用不可,v3 STATUS、今回期待,"app.js:30–45,166–175",B UI,全件再計算、変更1、適合202,evidence/B-diff.jpg,手動修正継承の網羅、依存グラフ未実装
+R16,再鑑：確定,初回§6D/9/11,全処理完了,別名入力→確定,未判断・失敗で確定禁止、職務分離,初版STATUS、事前不明,app.js:177–192,B UI; VM,202適合確定、障害時valid false,evidence/B-final.jpg; faults.log,名前文字列だけ、実本人/承認権限なし
+R17,後工程：Excel出力/読戻し,初回§6D/11,確定,xlsx DL、読戻し,表示とID/版/値/根拠一致,初版STATUS、今回期待,app.js:193–209,B UI/readback,202×14セル差0、JSON引用も一致,outputs/B-final.xlsx; evidence/readback.log,実所定様式、後續システム連携、実ID/原本座標なし
+R18,担当：案件間データ分離,初回§11/今回5,A/B,順次切替,別案件汚染なし,事前不明、今回期待,"app.js:46–76,138–157",A/B UI,A修正版の全表示一致,evidence/A-after-B.json; readback.log,編集中/非同期の移動は未検証、案件IDは配列
+R19,担当：他タブ閲覧・編集,今回5、初回§6F,同一ブラウザ複数タブ,閲覧先変更→他タブ保存,閲覧で競合なし、入力消失禁止,今回期待、過去事前不明,"app.js:21–25,56–74",タブUI,閲覧で保存競合、再読込B,evidence/tab-conflict.txt,重大不合格、同時更新・復旧未設計
+R20,管理者：基準更新・回帰,初回§6A/E,版あり,更新し過去案件比較,履歴保持、影響可視化,v3 STATUS、事前不明,app.js:114; studio.js:214–233,VM版ずれ,古い版の不整合検出,evidence/faults.log,担当者用前後精度・回帰機能なし
+R21,責任者：組織的保存・権限,初回§11,複数人・複数端末,再開、引継ぎ,権限と監査の永続性,初期要求、v3 README範囲外,app.js:13–25,静的/再読込B,同一ブラウザ再読込は保持,evidence/B-record.json,DB、認証、復旧、容量、改ざん耐性未実装
+R22,現場：自動受付と後工程連携,初回§6D/9,外部サービス,受領・通知・連携,重複入力削減、案件追跡,v2 STATUS/戦略,flow.js logic.js planner.js,過去受付試験,現行A/B手入力・出力のみ,prior-audit/source/research/experiment.md,送受信・組織連携未実装、見本固有質問
+R23,責任者：実AI品質・継続改善,初回§6E/11,盲検＋人裁定,OCR・意味・誤検知/回帰,重大見逃しを測定、修正から改善,当初要求、v3 README範囲外,engine.js; clause.js,過去分類/今回A,固定コーパス分類、意味なし,prior-audit/09_TESTS.md; evidence/A-clause.jpg,LLM/OCR不在、品質改善基盤未実装
+R24,現場：例外中心のUX,初回§10,202・画面サイズ,フィルタ、スクロール、判断,必要情報近接、位置/入力維持,初版STATUS、事前不明,app.js:76–87; theme.html; studio.html,B UI,例外1、差分1、全件出力,evidence/B-initial.jpg; B-final.jpg,1366/1920/分割/拡大/キーボード/盲検未完
+R25,購買：専用導入の価値,初回§3/6/13,同条件比較,改善Excel/ChatGPT/Copilot/製品,総実働・品質・費用で優位、捏造禁止,過去buyer/market/experiment,製品以外も必要,比較未実施,自社技術のみ、競合・現場未測定,comparison.md; prior-audit/05_STRATEGY.md,購入意思、実働、実環境、支払条件
+R26,管理者：仕様駆動と拡張,初回§2/15/今回2,要件・版・テスト,独立した変更時検証,要件から証拠に追跡、事前/事後分離,各STATUS、参照repoのSHA/個別読了不明,全体; source/README.md,静的/今回追跡表,要件表は今回作成、当時の仕様証拠でない,prior-audit/02_TIMELINE.md; requirements.csv,変更契約・合否ゲート・設計代替記録不足

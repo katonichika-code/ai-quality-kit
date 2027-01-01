@@ -1,0 +1,73 @@
+Archive:  ../main.zip
+92c93bb1d694ea53cc3672272d96fe39a773872f
+6423691108bffd045bdb3ac762c376d8d7724fb34c75a7eef210f1fa6c4f4e9a  ../main.zip
+v24.24.0
+53871835cdf4692d25ea08d66da4ab83ce1554c17b468dd5807e8414d19a9fc9  ./.claude/agents/app-quality-reviewer.md
+134fbd27721bfdbf83c565326fbadf9228d8c5994f349bd406218200378c0ac3  ./.claude/skills/app-quality/SKILL.md
+c6d0450441643e33bb1d5fab4e9a6ecaff7a58f59289db9ea1c6ec8f6d92f0cb  ./.claude/skills/app-quality/references/design-system.md
+587d69bda1dac1e7bb624392aefd03b51dbf85337f588cd9903985285a5ff7f3  ./.claude/skills/app-quality/references/design.md
+b254823a954627e58a2b8c9f09dc2311e723c9c24a35efcb21ae9ca53c833261  ./.claude/skills/app-quality/references/discovery.md
+5a924167f62aee0a40a0ecc5fdd570a452e41c4294d84cff09f1396fff8fed42  ./.claude/skills/app-quality/references/engineering-playbook.md
+1357a203c04ff50664ccaea54041b69414afab514d8a447fbc646c777b6c1109  ./.claude/skills/app-quality/references/learning.md
+274fec072da0bb608f82998920da3ec3673d7be98d75cc37304e5425807c2805  ./.claude/skills/app-quality/references/output-examples.md
+dba7d2872db1d43feaa6e11b47a822a9e51e793eb4c34c959200eb7cf71d5f99  ./.claude/skills/app-quality/references/trace-study.md
+c79774ac89f4d8b3da599fdd8cc5ce5a0da67ffe3a6b70f63755e8149d8f89c6  ./.claude/skills/app-quality/references/ux-playbook.md
+9f109bc10b39cb480bca250e02ce31e2934df608cef6fdb0147cd98ea01cc671  ./.claude/skills/app-quality/references/worked-case.md
+1e90c729dd4929938c2dd5fb5ffd9a7e2fc9d3aef81fb8c8ed38e673f6febb2c  ./.claude/skills/quality-review/SKILL.md
+68c013732746f8a4e9694c28ef7543026a9ce3a00b5ccafa956f008bd5e6b57f  ./.gitignore
+8d76f91e254908b7ee39756fd025f7ba8edfbff2d7208b0a5810b1df572e220c  ./CLAUDE.md
+41cb5024c92a0ea367521ac5408efc579f0ec774d06afdd0405505c1a8770269  ./README.md
+aa125426c130ad3dddb619faff45424d043eca7b8cf2f7c0d148709f980bdc40  ./START_HERE.md
+f78d15ea1d18a289ec926e41e2b0c399b732330c9282cc31ab554d6abeec8b96  ./docs/BROWSER_VALIDATION.md
+f73266dec1821e82fb2afa07f2908c631293a14d8428bf7b9595f10061998457  ./docs/DECISIONS.md
+fd629126ff182540d4b3caaf3e3d66aaa60d3d1e811bdba7a6c8a81d3c37ef36  ./docs/EVALUATION.md
+e26ec1b5915278cc7e9f7fba09b92be3fd676f08dd5968988181b46d11506836  ./docs/INTEGRATION.md
+fc31cda9b93e4ff8bf798e8012b0f229fd8a49896220cc30c1a05309baa1812e  ./docs/INTERNAL_PILOT.md
+a6172d13cb17d80e1695714c8d672c9cd8b67e113d808da4db599976c6c9976c  ./docs/PRODUCT_DESIGN_UI_RESEARCH_20261226.md
+562383591596e60c946e317a4f0604b37b9d39a768dbc3bdcb8964523438041d  ./docs/SECURITY.md
+03d5b9b0cb628dcb60807f385d0133086162a0bdde908a44edae4e8e609df461  ./docs/TECH_RESEARCH.md
+756e3f76bd674f38361ef7d782b1de91e6162c3dfe84902ae7bd017b543477d3  ./examples/README.md
+4a455489f2e88f5dd323c6b298bdbf9f21d31f0e32f7f6e41a84e7856d9c7fd1  ./examples/reference-review-workspace/README.md
+e25a87156922e624046c34e9d8088ea05b60ed99600c738d3564a8c91079d3f2  ./examples/reference-review-workspace/app.mjs
+d72b57f923dab85c6a19bff890f32580aff590f6932e7a5584ca1b03df1d495b  ./examples/reference-review-workspace/domain.mjs
+64a4585959730fcd6c1dcc51010254adc6bd586622b461260b0d741b7be8e26a  ./examples/reference-review-workspace/domain.test.mjs
+09d78efd6a962423ecde7fac832c05d73f4b7c7ec0b8e47c0125beb376a2ee0b  ./examples/reference-review-workspace/index.html
+62912d3778c6f92d91cd79482272eeccdc8a558be4990f4b8cf24293e5e20f8f  ./examples/reference-review-workspace/style.css
+abf57dda98354789054d87e42684f5b7d4dfe7c3a1ade1c94443d95d2ef2a7a3  ./examples/synthetic-doccheck/README.md
+907f6bc062618b6d9c4cf58663eee24a6ac16d76a7850b16f3743c8d1dab4aba  ./examples/synthetic-doccheck/data/cases.json
+4275198182565e6927fac588fe4b68d27f59e312e4f9143ed7864141e671ef12  ./examples/synthetic-doccheck/docs/業務仕様.md
+e3c24512a1d088784782684f7018474b2582855b5888c84381c2837b2715ada5  ./examples/synthetic-doccheck/docs/現場メモ.md
+6200d62d7db51155ab27e7e77d12afd09a037b0a0e8683abe4521f7b6865427a  ./examples/synthetic-doccheck/index.html
+bcd1b1c4aa3bcf4eda5d5af676d66b83b4d4d1870365c06a3ec94ff238b835ee  ./examples/synthetic-doccheck/src/app.mjs
+c0050485f5cf1bef03a087e23759a42b1077132c68bc104f7411d6f4d43e8dfb  ./examples/synthetic-doccheck/src/domain.mjs
+7b387f4982bd457df6b524f5584f561f9c38616506c46799834550c1c85ff327  ./examples/synthetic-doccheck/src/style.css
+d3e49e87ed9aa29a8fb02d6136e7314d7ad400a984cb679e428baf98beffef5b  ./examples/synthetic-doccheck/test/smoke.test.mjs
+05c2c465f05cc7132058b09a63aaf00c9289e5104b5e1404bef1264e82ce4220  ./tests/test_design_system.py
+8513d9991b1821a5b70770f32d7ec6d49ce744c881aefc7156e434f465a5171c  ./tests/test_stage.py
+08d46b962a91362949eb3c023b73e48807c647537394ac70a79b82a5d62d780a  ./tests/test_tools.py
+7966b8ef6f7b68a93e253c3a33e7f7afd1f8bed8c53db6d77be54d2bd181efbb  ./tools/browser_probe.py
+5321ab0391720beae5f45db16249a589d6b9977f5b3162493b1924824d3e407d  ./tools/repo_map.py
+9e601a2844dc595d3f59eee63d70972f8a60398ff9c60a653c9ad3f5f6ad7a73  ./tools/stage_skills.py
+✔ 未確認は出力されない (0.966476ms)
+✔ 正常な書類のみ出力し台帳順を維持 (0.411241ms)
+✔ 要確認・未処理は確定不可、他対象は継続 (0.35668ms)
+✔ 保留理由と取り消し (0.122863ms)
+✔ 受付台帳6行 (0.738919ms)
+✔ 出力列を維持 (0.175411ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.892386
+ID 1 expected R1; observed R2
+ID 005 page 1 contains quote? false evidenceMatches true
+ID 003 timed out; exportable after confirm? true
+id,decision,rule
+001,OK,R2
+1,OK,R2
+003,OK,R2
+004,NG,R2
+005,OK,R2

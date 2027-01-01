@@ -1,0 +1,18 @@
+申込書の受付 6 1.56ms
+請求書と発注書の照合 7 0.40ms
+委託契約の審査 4 0.07ms
+投資報告の点検 202 20.98ms
+{
+  quotes: 424,
+  important: 12,
+  ok: 200,
+  exceptions: 19,
+  elapsed: 23.003714999999993
+}
+19 boundary cases passed
+含む 承諾済ではない business 不備 engine 専門判断
+必須 住所：未記入 business 不備 engine 根拠不足
+照合 甲：１２３ / 乙：123 business 適合 engine 矛盾
+形式 電話：09012345678 business 適合 engine 不備
+条項 契約終了時に全件を破棄する business 適合 engine 根拠不足
+条項 再委託は禁止しない business 不備 engine 専門判断

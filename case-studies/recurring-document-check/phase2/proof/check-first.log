@@ -1,0 +1,31 @@
+PASS human decision is valid
+PASS R1,2 unit conflict revokes and blocks
+PASS context 通貨
+PASS context 対象者
+PASS R3 承認済の記載なし
+PASS R3 無効（旧版では有効）
+PASS R3 氏名：記入予定
+PASS R3 持出不可。
+例外：管理者は可
+PASS R4 counts
+PASS R4 reject x=>x.rows.pop()
+PASS R4 reject x=>x.rows[1]=x.rows[0]
+PASS R4 reject x=>x.book.v++
+PASS R4 reject x=>x.id='another'
+PASS R4 reject x=>x.docs[0].v++
+PASS R5 two sheets
+PASS R5 conflicting amount not cleared
+PASS R5 partial unread
+PASS R8 proposal
+PASS R9 improve and regress
+PASS R10 independent ordered IDs
+202 actual { '不備': 4, '要確認': 120, '適合': 65, '対象外': 13 } business expectation mismatches 34 [["Q076","適合","要確認"],["Q077","適合","要確認"],["Q078","適合","要確認"],["Q079","適合","要確認"],["Q080","適合","要確認"],["Q081","適合","要確認"],["Q082","適合","要確認"],["Q083","適合","要確認"],["Q084","適合","要確認"],["Q085","適合","要確認"],["Q086","適合","要確認"],["Q087","適合","要確認"],["Q088","適合","要確認"],["Q089","適合","要確認"],["Q090","適合","要確認"],["Q092","適合","要確認"],["Q093","適合","要確認"],["Q094","適合","要確認"],["Q095","適合","要確認"],["Q096","適合","要確認"],["Q097","適合","要確認"],["Q098","適合","要確認"],["Q099","適合","要確認"],["Q100","適合","要確認"],["Q101","適合","要確認"],["Q102","適合","要確認"],["Q103","適合","要確認"],["Q104","適合","要確認"],["Q105","適合","要確認"],["Q106","適合","要確認"],["Q107","適合","要確認"],["Q108","適合","要確認"],["Q109","適合","要確認"],["Q110","適合","要確認"]]
+PASS 4 injected deficiencies detected
+PASS all 462 evidence snippets exist in named source
+PASS 202 TSV round trip
+PASS 202 blocked damaged set
+PASS 202 blocked damaged set
+PASS failure explicitly recorded
+PASS only retry failure
+PASS browser snapshot final matches matrix
+PASS browser Excel read back

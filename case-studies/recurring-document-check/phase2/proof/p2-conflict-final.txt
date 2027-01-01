@@ -1,0 +1,47 @@
+:
+    - generic: 適合
+    - generic: T8 上限
+    - generic: 自動判定
+    - heading "温度上限" [level=2]
+    - generic: 記載値 4 ／ 上限 5（境界値を含む）
+    - separator
+    - heading "判定の根拠" [level=3]
+    - generic: 2 件
+    - button "到着票 v2 1行目 温度：4":
+      - text: 到着票 v2 1行目
+      - strong: 温度：4
+    - button "到着票 v2 2行目 単位：度":
+      - text: 到着票 v2 2行目
+      - strong: 単位：度
+    - generic "条件と参照範囲"
+    - text: 到着票#温度 ／ 5 ／ 度
+    - separator
+    - heading "担当者の判断" [level=3]
+    - textbox "判断理由":
+      - /placeholder: 判断理由を入力
+    - button "適合":
+      - text: 適合
+    - button "不備"
+    - button "保留"
+    - button "AI に原文の確認を依頼"
+- dialog:
+  - heading "不備 を記録" [level=2]
+  - button "閉じる":
+    - text: 閉じる
+  - paragraph: 温度上限
+  - text: 根拠書類
+  - combobox "根拠書類":
+    - option "到着票" [selected]
+  - generic "原文を開く"
+  - text: 引用する原文
+  - textbox "引用する原文":
+    - /placeholder: ""
+    - text: 温度：4
+  - text: 内部の判断理由
+  - textbox "内部の判断理由": 古い版での更新テスト
+  - text: 提出者への依頼内容（空欄なら内部のみ）
+  - textbox "提出者への依頼内容（空欄なら内部のみ）":
+    - /placeholder: ""
+  - button "判断を保存" [active]
+  - alert: 保存できません。同じ案件・基準の別タブ更新または容量を確認し、入力を控えてから再読込してください。
+- status

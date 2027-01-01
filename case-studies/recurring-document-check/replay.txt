@@ -1,0 +1,130 @@
+v1 python build.py exit 0
+v1 node clause-test.cjs exit 0
+v2 python build.py exit 0
+v2 node classify-test.cjs exit 0
+v2 node clause-test.cjs exit 0
+v2 node planner-test.cjs exit 0
+source python build.py exit 0
+source node catalog-test.cjs exit 0
+source node classify-test.cjs exit 0
+source node clause-test.cjs exit 0
+source node planner-test.cjs exit 0
+source node rows-test.cjs exit 0
+audit node tests/faults.cjs exit 0
+audit node tests/pdf-probe.cjs exit 0
+audit python tests/verify.py exit 0
+2 x 14 cells (empty normalized)
+PASS JSON case/2 runs/finalized
+PASS JSON ID sequence matches DOM
+PASS 202 JSON values, quotes, docs v2, basis v1, case title, run 2, approver
+PASS A initial configured outcomes
+PASS A revised expected configured outcomes
+PASS A unchanged after B finalized and switch
+
+phase2 node tests/old.cjs exit 0
+1,2 [{"rule":{"id":"M","label":"数量","type":"照合","a":"A#数量","b":"B#数量","important":true},"auto":{"status":"適合","reason":"両方とも「3」です","evidence":[{"name":"A","quote":"数量：3"},{"name":"B","quote":"数量：3"}]},"human":{"value":"適合","note":"同じ箱単位","who":"担当"},"changed":false,"before":"適合"}] true
+3 承認済の記載なし 適合 false
+3 無効（旧版では有効） 適合 false
+3 氏名：記入予定 適合 false
+4 [ '適合', '対象外' ]
+再鑑に回す 担当者 一次 ／ 全 2 項目のうち通常適合 2 件は自動集計です。
+修正依頼の下書き 未判断の候補を含みます。不要な記載を削除してご利用ください。例 のご確認をお願いします。
+
+Z 規程
+候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください
+
+Y 画像
+X のテキストを確認してください
+
+同じファイル名での再提出をお願いします。
+7 previous browser Browser tab: 1274489578, Title: 
+phase2 node tests/check.cjs exit 0
+PASS human decision is valid
+PASS R1,2 unit conflict revokes and blocks
+PASS context 通貨
+PASS context 対象者
+PASS R3 承認済の記載なし
+PASS R3 無効（旧版では有効）
+PASS R3 氏名：記入予定
+PASS R3 持出不可。
+例外：管理者は可
+PASS R4 counts
+PASS R4 reject x=>x.rows.pop()
+PASS R4 reject x=>x.rows[1]=x.rows[0]
+PASS R4 reject x=>x.book.v++
+PASS R4 reject x=>x.id='another'
+PASS R4 reject x=>x.docs[0].v++
+PASS R5 two sheets
+PASS R5 conflicting amount not cleared
+PASS R5 partial unread
+PASS R8 proposal
+PASS R9 improve and regress
+PASS R10 independent ordered IDs
+202 actual { '不備': 4, '要確認': 86, '適合': 99, '対象外': 13 } business expectation mismatches 0 []
+PASS 4 injected deficiencies detected
+PASS all 462 evidence snippets exist in named source
+PASS 202 TSV round trip
+PASS 202 blocked damaged set
+PASS 202 blocked damaged set
+PASS failure explicitly recorded
+PASS only retry failure
+PASS browser snapshot final matches matrix
+PASS browser Excel read back
+PASS R10 no business mismatch
+PASS raw original cannot auto-fit even when scoped
+PASS identity field conflict
+PASS unchanged source retains review
+PASS new rule version revokes review
+
+phase2 python -B tests/test_bridge.py exit 0
+real OCR {'text': 'Total 12345', 'boxes': [{'text': 'Total', 'x': 20, 'y': 37, 'w': 155, 'h': 49, 'confidence': 40.013535}, {'text': '12345', 'x': 234, 'y': 40, 'w': 141, 'h': 46, 'confidence': 95.060921}], 'language': 'eng'}
+test_input_contract (__main__.AdapterTests.test_input_contract) ... ok
+test_no_key (__main__.AdapterTests.test_no_key) ... ok
+test_real_local_ocr (__main__.AdapterTests.test_real_local_ocr) ... ok
+test_reject_simulated_failures (__main__.AdapterTests.test_reject_simulated_failures) ... ok
+test_simulated_schema (__main__.AdapterTests.test_simulated_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.847s
+
+OK
+
+phase2 node tests/blind.cjs exit 0
+source SHA256 4a0afebbffd33267511103945efc229dce4344b42a50d9bb9fe315a6f102ea32
+{"id":"M1 全IDの保持","pass":true,"want":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"],"result":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"]}
+{"id":"M2 条件未選択で確定不可","pass":true,"want":false,"result":false}
+{"id":"M3 日付・否定・仮名・対象外・受領","pass":true,"want":["適合","要確認","要確認","対象外","適合"],"result":["適合","要確認","要確認","対象外","適合"]}
+{"id":"M4 未判断を外部依頼に入れない","pass":true,"want":"","result":""}
+{"id":"M5 明示的不備の外部用文言だけ","pass":true,"want":true,"result":true}
+{"id":"M6 重要項目は人の確認待ち","pass":true,"want":true,"result":true}
+{"id":"M7 数量照合の確認後に通過","pass":true,"want":true,"result":true}
+{"id":"M8 単位変更で人判断失効・確定不可","pass":true,"want":[false,false],"result":[false,false]}
+{"id":"M9 他案件へ誤結合した行は確定不可","pass":true,"want":false,"result":false}
+{"id":"M10 別紙の無関係な根拠で確定不可","pass":true,"want":false,"result":false}
+{"id":"M11 参照根拠を別紙から消したら判断再利用不可","pass":true,"want":false,"result":false}
+{"id":"M12 未知の対象識別欄が異なる場合は自動完了しない","pass":true,"want":false,"result":false}
+{"id":"M13 回帰評価で新たな誤適合の発生を検知","pass":true,"want":"誤適合","result":"誤適合"}
+{"id":"M14 両版から消えた裁定済み必須IDも比較に登場","pass":true,"want":true,"result":true}
+{"id":"M15 照合した両値が記入予定なら自動確定しない","pass":true,"want":false,"result":false}
+RESULT 15 / 15
+
+phase2 node tests/blind.cjs exit 1
+source SHA256 7e723c2821e870dc112810fc1060495d788c4896786fc51462e6dc46ea856775
+{"id":"M1 全IDの保持","pass":true,"want":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"],"result":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"]}
+{"id":"M2 条件未選択で確定不可","pass":true,"want":false,"result":false}
+{"id":"M3 日付・否定・仮名・対象外・受領","pass":true,"want":["適合","要確認","要確認","対象外","適合"],"result":["適合","要確認","要確認","対象外","適合"]}
+{"id":"M4 未判断を外部依頼に入れない","pass":true,"want":"","result":""}
+{"id":"M5 明示的不備の外部用文言だけ","pass":true,"want":true,"result":true}
+{"id":"M6 重要項目は人の確認待ち","pass":true,"want":true,"result":true}
+{"id":"M7 数量照合の確認後に通過","pass":true,"want":true,"result":true}
+{"id":"M8 単位変更で人判断失効・確定不可","pass":true,"want":[false,false],"result":[false,false]}
+{"id":"M9 他案件へ誤結合した行は確定不可","pass":false,"want":false,"result":true}
+{"id":"M10 別紙の無関係な根拠で確定不可","pass":false,"want":false,"result":true}
+{"id":"M11 参照根拠を別紙から消したら判断再利用不可","pass":false,"want":false,"result":true}
+{"id":"M12 未知の対象識別欄が異なる場合は自動完了しない","pass":false,"want":false,"result":true}
+{"id":"M13 回帰評価で新たな誤適合の発生を検知","pass":true,"want":"誤適合","result":"誤適合"}
+{"id":"M14 両版から消えた裁定済み必須IDも比較に登場","pass":false,"want":true,"result":false}
+{"id":"M15 照合した両値が記入予定なら自動確定しない","pass":false,"want":false,"result":true}
+RESULT 9 / 15
+
+Replay complete, including expected historical failures

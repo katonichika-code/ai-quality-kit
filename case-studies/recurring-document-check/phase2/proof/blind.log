@@ -1,0 +1,17 @@
+source SHA256 7e723c2821e870dc112810fc1060495d788c4896786fc51462e6dc46ea856775
+{"id":"M1 全IDの保持","pass":true,"want":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"],"result":["BR-23","BR-02","BR-84","BR-51","BR-41","BR-13"]}
+{"id":"M2 条件未選択で確定不可","pass":true,"want":false,"result":false}
+{"id":"M3 日付・否定・仮名・対象外・受領","pass":true,"want":["適合","要確認","要確認","対象外","適合"],"result":["適合","要確認","要確認","対象外","適合"]}
+{"id":"M4 未判断を外部依頼に入れない","pass":true,"want":"","result":""}
+{"id":"M5 明示的不備の外部用文言だけ","pass":true,"want":true,"result":true}
+{"id":"M6 重要項目は人の確認待ち","pass":true,"want":true,"result":true}
+{"id":"M7 数量照合の確認後に通過","pass":true,"want":true,"result":true}
+{"id":"M8 単位変更で人判断失効・確定不可","pass":true,"want":[false,false],"result":[false,false]}
+{"id":"M9 他案件へ誤結合した行は確定不可","pass":false,"want":false,"result":true}
+{"id":"M10 別紙の無関係な根拠で確定不可","pass":false,"want":false,"result":true}
+{"id":"M11 参照根拠を別紙から消したら判断再利用不可","pass":false,"want":false,"result":true}
+{"id":"M12 未知の対象識別欄が異なる場合は自動完了しない","pass":false,"want":false,"result":true}
+{"id":"M13 回帰評価で新たな誤適合の発生を検知","pass":true,"want":"誤適合","result":"誤適合"}
+{"id":"M14 両版から消えた裁定済み必須IDも比較に登場","pass":false,"want":true,"result":false}
+{"id":"M15 照合した両値が記入予定なら自動確定しない","pass":false,"want":false,"result":true}
+RESULT 9 / 15

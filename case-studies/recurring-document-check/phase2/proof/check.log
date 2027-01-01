@@ -1,0 +1,36 @@
+PASS human decision is valid
+PASS R1,2 unit conflict revokes and blocks
+PASS context 通貨
+PASS context 対象者
+PASS R3 承認済の記載なし
+PASS R3 無効（旧版では有効）
+PASS R3 氏名：記入予定
+PASS R3 持出不可。
+例外：管理者は可
+PASS R4 counts
+PASS R4 reject x=>x.rows.pop()
+PASS R4 reject x=>x.rows[1]=x.rows[0]
+PASS R4 reject x=>x.book.v++
+PASS R4 reject x=>x.id='another'
+PASS R4 reject x=>x.docs[0].v++
+PASS R5 two sheets
+PASS R5 conflicting amount not cleared
+PASS R5 partial unread
+PASS R8 proposal
+PASS R9 improve and regress
+PASS R10 independent ordered IDs
+202 actual { '不備': 4, '要確認': 86, '適合': 99, '対象外': 13 } business expectation mismatches 0 []
+PASS 4 injected deficiencies detected
+PASS all 462 evidence snippets exist in named source
+PASS 202 TSV round trip
+PASS 202 blocked damaged set
+PASS 202 blocked damaged set
+PASS failure explicitly recorded
+PASS only retry failure
+PASS browser snapshot final matches matrix
+PASS browser Excel read back
+PASS R10 no business mismatch
+PASS raw original cannot auto-fit even when scoped
+PASS identity field conflict
+PASS unchanged source retains review
+PASS new rule version revokes review

@@ -1,0 +1,5 @@
+{"text":"承諾済。\nただし、承諾は撤回された。","rule":{"type":"含む","a":"承諾済"},"actual":{"status":"適合","reason":"「承諾済」の文字列に一致した行は 1 件です","evidence":[{"name":"検証.txt","quote":"承諾済。"}]}}
+{"text":"住所：なし","rule":{"type":"必須","a":"住所"},"actual":{"status":"適合","reason":"「なし」と記入されています","evidence":[{"name":"検証.txt","quote":"住所：なし"}]}}
+{"text":"住所：確認予定","rule":{"type":"必須","a":"住所"},"actual":{"status":"適合","reason":"「確認予定」と記入されています","evidence":[{"name":"検証.txt","quote":"住所：確認予定"}]}}
+{"text":"住所：※","rule":{"type":"必須","a":"住所"},"actual":{"status":"根拠不足","reason":"住所 は仮の記載の可能性があります","evidence":[{"name":"検証.txt","quote":"住所：※"}]}}
+[{"id":"001/A","type":"台帳照合","a":"@金額","b":"@金額","label":"A ｜ 金額","templateId":"001","rowKey":"A","cellResult":{"status":"適合","reason":"両方とも「100」です","evidence":[{"name":"a","quote":"A\t100","line":2},{"name":"b","quote":"A\t100","line":2}]}}]

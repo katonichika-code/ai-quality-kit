@@ -1,0 +1,11 @@
+test_input_contract (__main__.AdapterTests.test_input_contract) ... ok
+test_no_key (__main__.AdapterTests.test_no_key) ... ok
+test_real_local_ocr (__main__.AdapterTests.test_real_local_ocr) ... ok
+test_reject_simulated_failures (__main__.AdapterTests.test_reject_simulated_failures) ... ok
+test_simulated_schema (__main__.AdapterTests.test_simulated_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.918s
+
+OK
+real OCR {'text': 'Total 12345', 'boxes': [{'text': 'Total', 'x': 20, 'y': 37, 'w': 155, 'h': 49, 'confidence': 40.013535}, {'text': '12345', 'x': 234, 'y': 40, 'w': 141, 'h': 46, 'confidence': 95.060921}], 'language': 'eng'}

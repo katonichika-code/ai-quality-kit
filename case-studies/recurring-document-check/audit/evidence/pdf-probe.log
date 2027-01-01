@@ -1,0 +1,28 @@
+Warning: fetchStandardFontData: failed to fetch file "LiberationSans-Regular.ttf" with "UnknownErrorException: The standard font "baseUrl" parameter must be specified, ensure that the "standardFontDataUrl" API parameter is provided.".
+{
+  "name": "blue-strike.pdf",
+  "text": "Quantity: 80\nQuantity: 101\nRule: prohibited\nException: supervisor permitted",
+  "result": {
+    "status": "矛盾",
+    "reason": "blue-strike.pdf#Quantity が複数あります。対象を特定してください",
+    "evidence": [
+      {
+        "name": "blue-strike.pdf",
+        "quote": "Quantity: 80"
+      },
+      {
+        "name": "blue-strike.pdf",
+        "quote": "Quantity: 101"
+      }
+    ]
+  }
+}
+{
+  "name": "scan.pdf",
+  "text": "",
+  "result": {
+    "status": "読取失敗",
+    "reason": "scan.pdf のテキストを確認してください",
+    "evidence": []
+  }
+}

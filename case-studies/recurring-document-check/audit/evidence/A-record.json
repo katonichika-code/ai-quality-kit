@@ -1,0 +1,900 @@
+{
+  "tid": 4,
+  "base": [
+    {
+      "id": "K-81",
+      "label": "観測区画の記入",
+      "type": "必須",
+      "a": "観測票.txt#観測区画",
+      "b": "",
+      "important": false,
+      "source": 2
+    },
+    {
+      "id": "K-02",
+      "label": "組織名の一致",
+      "type": "照合",
+      "a": "観測票.txt#団体",
+      "b": "受入票.txt#団体",
+      "important": false,
+      "source": 3
+    },
+    {
+      "id": "K-99",
+      "label": "観測日の一致",
+      "type": "照合",
+      "a": "観測票.txt#観測日",
+      "b": "受入票.txt#観測日",
+      "important": false,
+      "source": 4
+    },
+    {
+      "id": "M-70",
+      "label": "積載数の一致",
+      "type": "照合",
+      "a": "観測票.txt#積載数",
+      "b": "受入票.txt#積載数",
+      "important": false,
+      "source": 5
+    },
+    {
+      "id": "Z-06",
+      "label": "外部立入許可",
+      "type": "書類",
+      "a": "立入許可.txt",
+      "b": "",
+      "important": false,
+      "source": 6,
+      "when": "外部立入"
+    },
+    {
+      "id": "Z-11",
+      "label": "校正票を受領",
+      "type": "書類",
+      "a": "校正票.txt",
+      "b": "",
+      "important": false,
+      "source": 7
+    },
+    {
+      "id": "P-42",
+      "label": "夜間立入の適否",
+      "type": "条項",
+      "a": "夜間立入",
+      "b": "運用規則.txt",
+      "important": false,
+      "source": 8
+    }
+  ],
+  "report": false,
+  "title": "追加監査A",
+  "owner": "監査担当A",
+  "docs": [
+    {
+      "name": "観測票.txt",
+      "text": "観測区画：QX\n団体：架空西光観測班\n観測日：2026-12-31\n積載数：3\n単位：箱",
+      "v": 2
+    },
+    {
+      "name": "受入票.txt",
+      "text": "団体：架空西光観測班\n観測日：2026-12-31\n積載数：3\n単位：個",
+      "v": 1
+    },
+    {
+      "name": "運用規則.txt",
+      "text": "改訂日：2026-12-01\n夜間立入を禁止する。\nただし保守作業の責任者は許可される。",
+      "v": 1
+    },
+    {
+      "name": "校正票.txt",
+      "text": "校正済：架空校正班",
+      "v": 1
+    }
+  ],
+  "v": 1,
+  "rules": [
+    {
+      "id": "K-81",
+      "label": "観測区画の記入",
+      "type": "必須",
+      "a": "観測票.txt#観測区画",
+      "b": "",
+      "important": false,
+      "source": 2
+    },
+    {
+      "id": "K-02",
+      "label": "組織名の一致",
+      "type": "照合",
+      "a": "観測票.txt#団体",
+      "b": "受入票.txt#団体",
+      "important": false,
+      "source": 3
+    },
+    {
+      "id": "K-99",
+      "label": "観測日の一致",
+      "type": "照合",
+      "a": "観測票.txt#観測日",
+      "b": "受入票.txt#観測日",
+      "important": false,
+      "source": 4
+    },
+    {
+      "id": "M-70",
+      "label": "積載数の一致",
+      "type": "照合",
+      "a": "観測票.txt#積載数",
+      "b": "受入票.txt#積載数",
+      "important": false,
+      "source": 5
+    },
+    {
+      "id": "Z-06",
+      "label": "外部立入許可",
+      "type": "書類",
+      "a": "立入許可.txt",
+      "b": "",
+      "important": false,
+      "source": 6,
+      "when": "外部立入",
+      "applicable": false
+    },
+    {
+      "id": "Z-11",
+      "label": "校正票を受領",
+      "type": "書類",
+      "a": "校正票.txt",
+      "b": "",
+      "important": false,
+      "source": 7
+    },
+    {
+      "id": "P-42",
+      "label": "夜間立入の適否",
+      "type": "条項",
+      "a": "夜間立入",
+      "b": "運用規則.txt",
+      "important": false,
+      "source": 8
+    }
+  ],
+  "rows": [
+    {
+      "rule": {
+        "id": "K-81",
+        "label": "観測区画の記入",
+        "type": "必須",
+        "a": "観測票.txt#観測区画",
+        "b": "",
+        "important": false,
+        "source": 2
+      },
+      "auto": {
+        "status": "適合",
+        "reason": "「QX」と記入されています",
+        "evidence": [
+          {
+            "name": "観測票.txt",
+            "quote": "観測区画：QX"
+          }
+        ]
+      },
+      "human": null,
+      "changed": true,
+      "before": "不備"
+    },
+    {
+      "rule": {
+        "id": "K-02",
+        "label": "組織名の一致",
+        "type": "照合",
+        "a": "観測票.txt#団体",
+        "b": "受入票.txt#団体",
+        "important": false,
+        "source": 3
+      },
+      "auto": {
+        "status": "適合",
+        "reason": "両方とも「架空西光観測班」です",
+        "evidence": [
+          {
+            "name": "観測票.txt",
+            "quote": "団体：架空西光観測班"
+          },
+          {
+            "name": "受入票.txt",
+            "quote": "団体：架空西光観測班"
+          }
+        ]
+      },
+      "human": null,
+      "changed": true,
+      "before": "矛盾"
+    },
+    {
+      "rule": {
+        "id": "K-99",
+        "label": "観測日の一致",
+        "type": "照合",
+        "a": "観測票.txt#観測日",
+        "b": "受入票.txt#観測日",
+        "important": false,
+        "source": 4
+      },
+      "auto": {
+        "status": "適合",
+        "reason": "両方とも「2026-12-31」です",
+        "evidence": [
+          {
+            "name": "観測票.txt",
+            "quote": "観測日：2026-12-31"
+          },
+          {
+            "name": "受入票.txt",
+            "quote": "観測日：2026-12-31"
+          }
+        ]
+      },
+      "human": null,
+      "changed": true,
+      "before": "矛盾"
+    },
+    {
+      "rule": {
+        "id": "M-70",
+        "label": "積載数の一致",
+        "type": "照合",
+        "a": "観測票.txt#積載数",
+        "b": "受入票.txt#積載数",
+        "important": false,
+        "source": 5
+      },
+      "auto": {
+        "status": "適合",
+        "reason": "両方とも「3」です",
+        "evidence": [
+          {
+            "name": "観測票.txt",
+            "quote": "積載数：3"
+          },
+          {
+            "name": "受入票.txt",
+            "quote": "積載数：3"
+          }
+        ]
+      },
+      "human": null,
+      "changed": false,
+      "before": "適合"
+    },
+    {
+      "rule": {
+        "id": "Z-06",
+        "label": "外部立入許可",
+        "type": "書類",
+        "a": "立入許可.txt",
+        "b": "",
+        "important": false,
+        "source": 6,
+        "when": "外部立入",
+        "applicable": false
+      },
+      "auto": {
+        "status": "対象外",
+        "reason": "外部立入 に該当しないため対象外",
+        "evidence": []
+      },
+      "human": null,
+      "changed": false,
+      "before": "対象外"
+    },
+    {
+      "rule": {
+        "id": "Z-11",
+        "label": "校正票を受領",
+        "type": "書類",
+        "a": "校正票.txt",
+        "b": "",
+        "important": false,
+        "source": 7
+      },
+      "auto": {
+        "status": "適合",
+        "reason": "校正票.txt を受領しました。内容の妥当性は別途確認してください",
+        "evidence": [
+          {
+            "name": "校正票.txt",
+            "quote": "校正済：架空校正班"
+          }
+        ]
+      },
+      "human": null,
+      "changed": true,
+      "before": "資料不足"
+    },
+    {
+      "rule": {
+        "id": "P-42",
+        "label": "夜間立入の適否",
+        "type": "条項",
+        "a": "夜間立入",
+        "b": "運用規則.txt",
+        "important": false,
+        "source": 8
+      },
+      "auto": {
+        "status": "専門判断",
+        "reason": "候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください",
+        "evidence": [
+          {
+            "name": "運用規則.txt",
+            "quote": "夜間立入を禁止する。"
+          }
+        ]
+      },
+      "human": null,
+      "changed": false,
+      "before": "専門判断"
+    }
+  ],
+  "runs": [
+    {
+      "at": "2027/1/1 0:53:32",
+      "docs": [
+        {
+          "name": "観測票.txt",
+          "text": "観測区画：\n団体：架空東光観測班\n観測日：2027-01-01\n積載数：3\n単位：箱",
+          "v": 1
+        },
+        {
+          "name": "受入票.txt",
+          "text": "団体：架空西光観測班\n観測日：2026-12-31\n積載数：3\n単位：個",
+          "v": 1
+        },
+        {
+          "name": "運用規則.txt",
+          "text": "改訂日：2026-12-01\n夜間立入を禁止する。\nただし保守作業の責任者は許可される。",
+          "v": 1
+        }
+      ],
+      "rows": [
+        {
+          "rule": {
+            "id": "K-81",
+            "label": "観測区画の記入",
+            "type": "必須",
+            "a": "観測票.txt#観測区画",
+            "b": "",
+            "important": false,
+            "source": 2
+          },
+          "auto": {
+            "status": "不備",
+            "reason": "観測票.txt#観測区画 が空欄です",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "観測区画："
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "K-02",
+            "label": "組織名の一致",
+            "type": "照合",
+            "a": "観測票.txt#団体",
+            "b": "受入票.txt#団体",
+            "important": false,
+            "source": 3
+          },
+          "auto": {
+            "status": "矛盾",
+            "reason": "「架空東光観測班」と「架空西光観測班」が一致しません",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "団体：架空東光観測班"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "団体：架空西光観測班"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "K-99",
+            "label": "観測日の一致",
+            "type": "照合",
+            "a": "観測票.txt#観測日",
+            "b": "受入票.txt#観測日",
+            "important": false,
+            "source": 4
+          },
+          "auto": {
+            "status": "矛盾",
+            "reason": "「2027-01-01」と「2026-12-31」が一致しません",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "観測日：2027-01-01"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "観測日：2026-12-31"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "M-70",
+            "label": "積載数の一致",
+            "type": "照合",
+            "a": "観測票.txt#積載数",
+            "b": "受入票.txt#積載数",
+            "important": false,
+            "source": 5
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "両方とも「3」です",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "積載数：3"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "積載数：3"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "Z-06",
+            "label": "外部立入許可",
+            "type": "書類",
+            "a": "立入許可.txt",
+            "b": "",
+            "important": false,
+            "source": 6,
+            "when": "外部立入",
+            "applicable": false
+          },
+          "auto": {
+            "status": "対象外",
+            "reason": "外部立入 に該当しないため対象外",
+            "evidence": []
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "Z-11",
+            "label": "校正票を受領",
+            "type": "書類",
+            "a": "校正票.txt",
+            "b": "",
+            "important": false,
+            "source": 7
+          },
+          "auto": {
+            "status": "資料不足",
+            "reason": "校正票.txtを追加してください",
+            "evidence": []
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        },
+        {
+          "rule": {
+            "id": "P-42",
+            "label": "夜間立入の適否",
+            "type": "条項",
+            "a": "夜間立入",
+            "b": "運用規則.txt",
+            "important": false,
+            "source": 8
+          },
+          "auto": {
+            "status": "専門判断",
+            "reason": "候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください",
+            "evidence": [
+              {
+                "name": "運用規則.txt",
+                "quote": "夜間立入を禁止する。"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": ""
+        }
+      ],
+      "v": 1,
+      "base": [
+        {
+          "id": "K-81",
+          "label": "観測区画の記入",
+          "type": "必須",
+          "a": "観測票.txt#観測区画",
+          "b": "",
+          "important": false,
+          "source": 2
+        },
+        {
+          "id": "K-02",
+          "label": "組織名の一致",
+          "type": "照合",
+          "a": "観測票.txt#団体",
+          "b": "受入票.txt#団体",
+          "important": false,
+          "source": 3
+        },
+        {
+          "id": "K-99",
+          "label": "観測日の一致",
+          "type": "照合",
+          "a": "観測票.txt#観測日",
+          "b": "受入票.txt#観測日",
+          "important": false,
+          "source": 4
+        },
+        {
+          "id": "M-70",
+          "label": "積載数の一致",
+          "type": "照合",
+          "a": "観測票.txt#積載数",
+          "b": "受入票.txt#積載数",
+          "important": false,
+          "source": 5
+        },
+        {
+          "id": "Z-06",
+          "label": "外部立入許可",
+          "type": "書類",
+          "a": "立入許可.txt",
+          "b": "",
+          "important": false,
+          "source": 6,
+          "when": "外部立入"
+        },
+        {
+          "id": "Z-11",
+          "label": "校正票を受領",
+          "type": "書類",
+          "a": "校正票.txt",
+          "b": "",
+          "important": false,
+          "source": 7
+        },
+        {
+          "id": "P-42",
+          "label": "夜間立入の適否",
+          "type": "条項",
+          "a": "夜間立入",
+          "b": "運用規則.txt",
+          "important": false,
+          "source": 8
+        }
+      ],
+      "report": false,
+      "answers": {
+        "外部立入": 2
+      }
+    },
+    {
+      "at": "2027/1/1 0:53:52",
+      "docs": [
+        {
+          "name": "観測票.txt",
+          "text": "観測区画：QX\n団体：架空西光観測班\n観測日：2026-12-31\n積載数：3\n単位：箱",
+          "v": 2
+        },
+        {
+          "name": "受入票.txt",
+          "text": "団体：架空西光観測班\n観測日：2026-12-31\n積載数：3\n単位：個",
+          "v": 1
+        },
+        {
+          "name": "運用規則.txt",
+          "text": "改訂日：2026-12-01\n夜間立入を禁止する。\nただし保守作業の責任者は許可される。",
+          "v": 1
+        },
+        {
+          "name": "校正票.txt",
+          "text": "校正済：架空校正班",
+          "v": 1
+        }
+      ],
+      "rows": [
+        {
+          "rule": {
+            "id": "K-81",
+            "label": "観測区画の記入",
+            "type": "必須",
+            "a": "観測票.txt#観測区画",
+            "b": "",
+            "important": false,
+            "source": 2
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "「QX」と記入されています",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "観測区画：QX"
+              }
+            ]
+          },
+          "human": null,
+          "changed": true,
+          "before": "不備"
+        },
+        {
+          "rule": {
+            "id": "K-02",
+            "label": "組織名の一致",
+            "type": "照合",
+            "a": "観測票.txt#団体",
+            "b": "受入票.txt#団体",
+            "important": false,
+            "source": 3
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "両方とも「架空西光観測班」です",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "団体：架空西光観測班"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "団体：架空西光観測班"
+              }
+            ]
+          },
+          "human": null,
+          "changed": true,
+          "before": "矛盾"
+        },
+        {
+          "rule": {
+            "id": "K-99",
+            "label": "観測日の一致",
+            "type": "照合",
+            "a": "観測票.txt#観測日",
+            "b": "受入票.txt#観測日",
+            "important": false,
+            "source": 4
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "両方とも「2026-12-31」です",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "観測日：2026-12-31"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "観測日：2026-12-31"
+              }
+            ]
+          },
+          "human": null,
+          "changed": true,
+          "before": "矛盾"
+        },
+        {
+          "rule": {
+            "id": "M-70",
+            "label": "積載数の一致",
+            "type": "照合",
+            "a": "観測票.txt#積載数",
+            "b": "受入票.txt#積載数",
+            "important": false,
+            "source": 5
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "両方とも「3」です",
+            "evidence": [
+              {
+                "name": "観測票.txt",
+                "quote": "積載数：3"
+              },
+              {
+                "name": "受入票.txt",
+                "quote": "積載数：3"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": "適合"
+        },
+        {
+          "rule": {
+            "id": "Z-06",
+            "label": "外部立入許可",
+            "type": "書類",
+            "a": "立入許可.txt",
+            "b": "",
+            "important": false,
+            "source": 6,
+            "when": "外部立入",
+            "applicable": false
+          },
+          "auto": {
+            "status": "対象外",
+            "reason": "外部立入 に該当しないため対象外",
+            "evidence": []
+          },
+          "human": null,
+          "changed": false,
+          "before": "対象外"
+        },
+        {
+          "rule": {
+            "id": "Z-11",
+            "label": "校正票を受領",
+            "type": "書類",
+            "a": "校正票.txt",
+            "b": "",
+            "important": false,
+            "source": 7
+          },
+          "auto": {
+            "status": "適合",
+            "reason": "校正票.txt を受領しました。内容の妥当性は別途確認してください",
+            "evidence": [
+              {
+                "name": "校正票.txt",
+                "quote": "校正済：架空校正班"
+              }
+            ]
+          },
+          "human": null,
+          "changed": true,
+          "before": "資料不足"
+        },
+        {
+          "rule": {
+            "id": "P-42",
+            "label": "夜間立入の適否",
+            "type": "条項",
+            "a": "夜間立入",
+            "b": "運用規則.txt",
+            "important": false,
+            "source": 8
+          },
+          "auto": {
+            "status": "専門判断",
+            "reason": "候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください",
+            "evidence": [
+              {
+                "name": "運用規則.txt",
+                "quote": "夜間立入を禁止する。"
+              }
+            ]
+          },
+          "human": null,
+          "changed": false,
+          "before": "専門判断"
+        }
+      ],
+      "v": 1,
+      "base": [
+        {
+          "id": "K-81",
+          "label": "観測区画の記入",
+          "type": "必須",
+          "a": "観測票.txt#観測区画",
+          "b": "",
+          "important": false,
+          "source": 2
+        },
+        {
+          "id": "K-02",
+          "label": "組織名の一致",
+          "type": "照合",
+          "a": "観測票.txt#団体",
+          "b": "受入票.txt#団体",
+          "important": false,
+          "source": 3
+        },
+        {
+          "id": "K-99",
+          "label": "観測日の一致",
+          "type": "照合",
+          "a": "観測票.txt#観測日",
+          "b": "受入票.txt#観測日",
+          "important": false,
+          "source": 4
+        },
+        {
+          "id": "M-70",
+          "label": "積載数の一致",
+          "type": "照合",
+          "a": "観測票.txt#積載数",
+          "b": "受入票.txt#積載数",
+          "important": false,
+          "source": 5
+        },
+        {
+          "id": "Z-06",
+          "label": "外部立入許可",
+          "type": "書類",
+          "a": "立入許可.txt",
+          "b": "",
+          "important": false,
+          "source": 6,
+          "when": "外部立入"
+        },
+        {
+          "id": "Z-11",
+          "label": "校正票を受領",
+          "type": "書類",
+          "a": "校正票.txt",
+          "b": "",
+          "important": false,
+          "source": 7
+        },
+        {
+          "id": "P-42",
+          "label": "夜間立入の適否",
+          "type": "条項",
+          "a": "夜間立入",
+          "b": "運用規則.txt",
+          "important": false,
+          "source": 8
+        }
+      ],
+      "report": false,
+      "answers": {
+        "外部立入": 2
+      }
+    }
+  ],
+  "log": [
+    "2027/1/1 0:53:52　実行 #2 ／ 基準 v1 ／ 判断継承 0件",
+    "2027/1/1 0:53:49　取込 観測票.txt v2",
+    "2027/1/1 0:53:43　取込 校正票.txt v1",
+    "2027/1/1 0:53:42　依頼文保存 追加監査A のご確認をお願いします。\n\nK-81 観測区画の記入\n観測票.txt#観測区画 が空欄です\n\nK-02 組織名の一致\n「架空東光観測班」と「架空西光観測班」が一致しません\n\nK-99 観測日の一致\n「2027-01-01」と「2026-12-31」が一致しません\n\nZ-11 校正票を受領\n校正票.txtを追加してください\n\nP-42 夜間立入の適否\n候補が 1 行あります。否定・例外・参照先を含めて条文を判断してください\n\n同じファイル名での再提出をお願いします。",
+    "2027/1/1 0:53:32　実行 #1 ／ 基準 v1 ／ 判断継承 0件",
+    "2027/1/1 0:53:31　取込 運用規則.txt v1",
+    "2027/1/1 0:53:30　取込 受入票.txt v1",
+    "2027/1/1 0:53:29　取込 観測票.txt v1",
+    "2027/1/1 0:53:24　適用条件　外部立入　該当しない",
+    "2027/1/1 0:53:20　受付　監査担当A"
+  ],
+  "lock": "",
+  "answers": {
+    "外部立入": 2
+  },
+  "dirty": false
+}
