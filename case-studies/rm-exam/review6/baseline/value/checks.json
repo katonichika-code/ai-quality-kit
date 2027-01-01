@@ -1,0 +1,46 @@
+{
+  "plain.xlsx": {
+    "changes": [
+      [
+        "B",
+        "費率",
+        -2
+      ],
+      [
+        "C",
+        "検証",
+        2
+      ],
+      [
+        "F",
+        "費率",
+        -1
+      ]
+    ],
+    "validation_cells": 0,
+    "item_flags": 0
+  },
+  "improved.xlsx": {
+    "changes": [
+      [
+        "B",
+        "費率",
+        -2
+      ],
+      [
+        "C",
+        "検証",
+        2
+      ],
+      [
+        "F",
+        "費率",
+        -1
+      ]
+    ],
+    "validation_cells": 12,
+    "item_flags": 12
+  },
+  "blind_matches": 6,
+  "candidate_matches": 3
+}

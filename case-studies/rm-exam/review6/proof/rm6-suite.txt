@@ -1,0 +1,64 @@
+PASS R1 A preview → B rejected
+PASS R1 empty exam
+PASS R1 late file
+PASS R2 read-only in two browser contexts
+PASS R2 conflict refused
+PASS R2 independent exam
+PASS R2 simulated failure
+PASS R3 24 proposals
+PASS R8 one edit and focus
+PASS R8 pair edit and focus
+PASS R8 item edit and focus
+PASS R8 risk edit and focus
+PASS R4 suspect proposal blocked pending reason
+PASS R7 hold blocked
+PASS R8 reload hold
+["合計","14","14","10","16","12","11","1","12","13","8","15","14"]
+PASS R7 12 persons XLSX readback
+PASS R7 drill-through
+PASS R6 PPT source
+PASS R5 500 multiline direct XLSX
+PASS R8 width 1920 4 modes
+PASS R8 width 1366 4 modes
+PASS R8 width 1024 4 modes
+PASS R8 width 951 4 modes
+PASS R8 width 950 4 modes
+PASS R8 width 768 4 modes
+PASS R8 width 640 4 modes
+PASS R8 direct search
+PASS R6 focused rubric
+PASS R6 revision history
+PASS R3 changed one visible omission
+PASS R6 workbook reset ids / preserve content
+PASS R6 trial replay / older marks
+PASS AI author stub remains draft
+PASS R3 mixed batch
+PASS R3 retry count
+PASS R3 retry matched
+PASS R8 inline review stays open
+PASS R6 unseen PPT unsupported / note / provenance
+PASS R9 cancel reset
+PASS R9 single answer
+PASS R9 all for one person, others intact
+PASS R5/R6/R7 new fishery exam, 6 levels + 5, Excel → hold → revise → approve → Excel
+PASS B01 混合資料・旧版除外
+PASS B01 異なる列順と出典
+PASS B01 原文保存
+PASS B01 注意事項
+PASS B01 記載合計の照合
+{"mode":"one","top":488.71875,"bottom":791.078125,"proofTop":666.6875,"viewport":768}
+{"mode":"inspect","top":402.921875,"bottom":566.078125,"proofTop":640.859375,"viewport":768}
+PASS B03 unflagged high score requires evidence
+PASS inspect width 1366
+PASS inspect width 1024
+PASS inspect width 951
+PASS inspect width 950
+PASS inspect width 768
+PASS inspect width 640
+PASS 150% CSS zoom
+PASS keyboard previous criterion
+PASS B03 targeted change
+PASS B06 reduction
+PASS B06 drill
+PASS B02 memo plus 24 imported
+DONE

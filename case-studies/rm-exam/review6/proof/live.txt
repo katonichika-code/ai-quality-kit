@@ -1,0 +1,3 @@
+B replay only {"model": "B-offline", "expected": 12, "valid": 12, "missing": [], "invalid": {}, "agreement": [24, 24], "over": 0, "under": 0, "major": 0, "totalMAE": 0.0, "quotes": [22, 22], "detected": [0, 0], "extraFlags": ["a01", "a04", "a05", "a07", "a09", "a10", "a12"], "missed": [], "differences": {}}
+PASS duplicate, unknown, version, missing, quote, simulated drift
+通信なし。予定件数 12

@@ -1,0 +1,17 @@
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+FAIL blank sentinel with whitespace Missing expected exception.
+FAIL changed text, retained quote, original version Missing expected exception.
+FAIL new batch must not erase pending manual correction Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    id: 'b867f2a3-0593-47b0-8660-6da95e4dc
+PASS store read-only & optimistic locking, synthetic tx

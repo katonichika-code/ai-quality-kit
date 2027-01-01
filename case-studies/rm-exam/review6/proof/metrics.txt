@@ -1,0 +1,18 @@
+A item 24 /24 MAE 0.0 over 0 under 0 major 0
+B item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+B_with_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+nonempty quotes 22 / 22
+C item 24 /24 MAE 0.0 over 0 under 0 major 0
+D_control_review item 24 /24 MAE 0.0 over 0 under 0 major 0
+E_repeat item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 21 / 21
+B-E item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+self flagged 7 detected 0 / 0 extra 7 / 7
+independent disagreement flagged 0 detected 0 / 0 extra 0 / 0
+self flagged 6 detected 0 / 1 extra 6 / 6
+independent disagreement flagged 1 detected 1 / 1 extra 0 / 1
+F_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+reviewer accepts reasons on controlled set 23 /24
+rubric revision (not accuracy) [(5, [0, 2], [2, 2])]

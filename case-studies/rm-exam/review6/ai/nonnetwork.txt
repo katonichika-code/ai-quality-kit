@@ -1,0 +1,20 @@
+PASS variable ID order, 0/2/4/6/8/10, quotes, binding, key exclusion
+PASS rejected missing
+PASS rejected duplicate
+PASS rejected wrong ID
+PASS rejected bool
+PASS rejected gap
+PASS rejected bad quote
+PASS rejected absent quote
+PASS rejected no reason
+PASS rejected wrong flag
+PASS rejected other fields
+PASS rejected duplicate answer
+PASS rejected bad version
+PASS rejected wrong qid
+PASS rejected dup criteria
+PASS mixed batch and blank exclusion
+PASS author
+PASS rejected duplicate levels
+PASS invalid JSON
+PASS invalid JSON

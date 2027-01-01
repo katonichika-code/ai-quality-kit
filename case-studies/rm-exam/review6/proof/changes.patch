@@ -1,0 +1,476 @@
+diff -ru baseline/src/application.js src/application.js
+--- baseline/src/application.js	2027-01-01 19:51:11.380240814 +0900
++++ src/application.js	2027-01-01 19:56:57.653136916 +0900
+@@ -1,5 +1,5 @@
+ const pages=['問題と採点基準','試行採点','答案の取込','採点','結果と分析']
+-const vkey='office-view'+location.search
++const vkey='rm6-view'+location.search
+ let E=null,V=JSON.parse(sessionStorage.getItem(vkey)||'{}'),D=null,busy=false,epoch=0,preview=false,library=[],temp=null
+ const currentQ=()=>E.qs.find(x=>x.id===V.qid)||E.qs[0],getA=id=>E.answers.find(a=>a.id===id),countLeft=e=>e.answers.filter(a=>!settled(a)).length
+ function guard(){let token=epoch,id=E?.id,rev=E?.rev,d=D;return ()=>epoch===token&&E?.id===id&&E?.rev===rev&&D===d}
+@@ -10,18 +10,19 @@
+ async function enter(id,resume=false){if(busy||!resume&&!allowed())return;let t=++epoch,a=await Store.read(id);if(t!==epoch)return;check(a,'試験が見つかりません');E=a;D=temp=null;preview=false;if(!resume)V=JSON.parse(sessionStorage.getItem(vkey+id)||'{}');V.exam=id;V.mode||='one';V.page??=E.answers.length?3:0;render()}
+ async function write(event,fn,after=()=>{},valid=guard()){
+  check(valid()&&!busy,'対象が変わったか、保存中です');busy=true;if(typeof document!=='undefined')$('root').inert=true;$('saveState').textContent='保存中…'
+- try{let a=copy(E);fn(a);if(a.job&&a.job.rev!==a.rev+1)a.job=null;a.logs.push({event,at:new Date().toISOString(),rev:a.rev+1})
+- let pending=E.job;E=await Store.put(a,E.rev,valid);epoch++;after();render();if(pending&&event!=='採点結果の照合')notify('試験の更新で前の採点依頼は無効になりました。必要な答案を再依頼してください。')}
++ try{let a=copy(E);fn(a);a.logs.push({event,at:new Date().toISOString(),rev:a.rev+1})
++ let pending=E.job;E=await Store.put(a,E.rev,valid);epoch++;after();render();if(pending&&event==='採点依頼')notify('前の依頼を取り消し、新たに依頼しました。')}
+  catch(x){$('saveState').textContent='未保存';notify(x.message);throw x}finally{busy=false;if(typeof document!=='undefined')$('root').inert=false}
+ }
+ async function create(mode,idx){
+  if(busy)return
+- const old=library[idx],name=old?old.name+' のコピー':mode?'法人営業RM資格試験　演習 '+(library.length+1):$('name').value.trim()
++ const old=library[idx],name=mode===3?'貸切バス事業　採点演習 '+(library.length+1):mode===4?'貸切バス事業　改訂案 '+(library.length+1):old?old.name+' のコピー':mode?'法人営業RM資格試験　演習 '+(library.length+1):$('name').value.trim()
+  check(name,'試験名を入力してください')
+- let qs=old?copy(old.qs).map(q=>({...q,id:uid(),v:1,criteria:q.criteria.map(c=>({...c,id:uid()}))})):mode?Demo.questions():[]
++ let qs=mode>=3?[Pilot.question(mode===4)]:old?copy(old.qs).map(q=>({...q,id:uid(),v:1,criteria:q.criteria.map(c=>({...c,id:uid()}))})):mode?Demo.questions():[]
+  let a={id:uid(),name,rev:0,qs,answers:[],people:[],history:[],logs:[],runs:[],trials:[],notes:[]}
++ if(mode===3)Pilot.prepare(a)
+  if(mode===1)Domain.roster(a,fixture.people.map(p=>p.id),fixture.people.map(p=>[p.id,...p.texts]),qs.map(q=>q.id))
+- busy=true;try{await Store.put(a,0)}finally{busy=false}await enter(a.id)
++ busy=true;try{await Store.put(a,0)}finally{busy=false}await enter(a.id);if(mode===3){V.mode='inspect';V.cid=E.qs[0].criteria[1].id;render()}
+ }
+ function edit(add=false){let q=add?{id:uid(),v:1,skill:'',title:'',prompt:'',info:'',model:'',source:'',criteria:[]}:currentQ();D={examId:E.id,rev:E.rev,qid:q.id,base:q.v,original:add?null:q,question:copy(q)};epoch++;render()}
+ function cancelEdit(){change({})}
+@@ -30,17 +31,17 @@
+ function moveQ(delta){let id=currentQ().id;return write('設問順の変更',a=>{let n=a.qs.findIndex(q=>q.id===id);check(a.qs[n+delta],'移動できません');a.qs.splice(n+delta,0,...a.qs.splice(n,1))})}
+ function newRun(retry=false,fixtureMode=false){
+  const last=E.runs.at(-1),ids=retry?last.report.filter(r=>['失敗','未処理'].includes(r.status)).map(r=>r.id):E.answers.filter(a=>a.state==='未採点').map(a=>a.id)
+- check(!temp||!Object.keys(temp).length,'編集中の答案を途中保存してください');return write('採点依頼',a=>{a.job=Domain.job(a,ids);if(fixtureMode){a.rev++;Domain.apply(a,Demo.output(a));a.rev--}},()=>{V.report=true;if(!fixtureMode)jsonOut(Domain.request(E),'採点依頼')})
++ check(!temp||!Object.keys(temp).length,'編集中の答案を途中保存してください');if(E.job&&!confirm('結果待ちの依頼を取り消して再依頼しますか？'))return;return write('採点依頼',a=>{a.job=Domain.job(a,ids);if(fixtureMode){a.rev++;Domain.apply(a,Demo.output(a));a.rev--}},()=>{V.report=true;if(!fixtureMode)jsonOut(Domain.request(E),'採点依頼')})
+ }
+ function stage(id){let a=getA(id);check(a,'対象外');if(!temp)temp={};return temp[id]??=copy(a)}
+ function saveMark(id,state){
+  let a=copy(stage(id)),q=currentQ();check(a.qid===q.id,'設問が異なります')
+  if(state==='確定')Domain.approve(a,q);else{a.state=state;delete a.confirmed}
+  return write(state+' '+id,x=>{let j=x.answers.findIndex(z=>z.id===id);check(j>=0&&x.answers[j].v===a.v,'答案が更新されています');x.history.push({answer:x.answers[j]});x.answers[j]=a},()=>{
+- delete temp[id];if(V.mode==='one'||V.mode==='risk'){let r=E.answers.filter(b=>b.qid===q.id&&!settled(b)&&b.state!=='保留'&&b.id!==id);if(V.mode==='risk')r.sort((b,c)=>risk(c)-risk(b));V.aid=r[0]?.id||id;V.filter='全件';V.search=''}V.report=false;if(V.mode==='one'||V.mode==='risk')globalThis.scrollTo?.(0,0)})
++ delete temp[id];if(V.mode==='one'||V.mode==='risk'||V.mode==='inspect'){let r=E.answers.filter(b=>b.qid===q.id&&!settled(b)&&b.state!=='保留'&&b.id!==id);if(V.mode==='risk')r.sort((b,c)=>risk(c)-risk(b));V.aid=r[0]?.id||id;V.filter='全件';V.search=''}V.report=false;if(V.mode==='one'||V.mode==='risk'||V.mode==='inspect')globalThis.scrollTo?.(0,0)})
+ }
+ function replaceAnswer(id){let a=getA(id),s=prompt('この答案だけを差し替え、旧版を保管します。',a.text);if(!s||s===a.text)return;check(!temp?.[id],'変更を途中保存してください');check(textOK(s),'答案が空です')
+- return write('答案差替 '+id,x=>{let j=x.answers.findIndex(t=>t.id===id);x.history.push({answer:x.answers[j]});x.answers[j]=Domain.fresh(currentQ(),a.person,s,id,a.v+1);x.job=null},()=>{if(temp)delete temp[id]})}
++ return write('答案差替 '+id,x=>{let j=x.answers.findIndex(t=>t.id===id);x.history.push({answer:x.answers[j]});x.answers[j]=Domain.fresh(currentQ(),a.person,s,id,a.v+1)},()=>{if(temp)delete temp[id]})}
+ function render(){notify('');$('saveState').textContent=D||temp&&Object.keys(temp).length?'未保存の下書き':'端末に保存済み'
+  let q=E&&currentQ();if(q)V.qid=q.id
+  $('root').innerHTML=!E?listPage():'<main><div class="row"><h1>'+esc(E.name)+'</h1><span class="push muted">'+E.people.length+' 名　未確定 '+countLeft(E)+' 件　保留 '+E.answers.filter(a=>a.state==='保留').length+' 件</span></div><nav>'+pages.map((t,n)=>btn(t,'change({page:'+n+'})',V.page===n?'active':'')).join('')+'</nav>'+(D?(preview?difference():Author.view(D)):!q&&V.page!==0?'<div class="panel">先に問題を登録してください。</div>':([questions,trial,intake,review,analysis][V.page])())+'</main>'
+diff -ru baseline/src/author.js src/author.js
+--- baseline/src/author.js	2027-01-01 19:51:11.392205432 +0900
++++ src/author.js	2027-01-01 19:54:21.828550666 +0900
+@@ -60,6 +60,7 @@
+     if(ref==='brief'){state(current).brief=val;dirty();return}
+     if(ref==='points') q.criteria[i].levels[j].points=val===''?null:Number(val);
+     else if(ref==='text')q.criteria[i].levels[j].text=val;
++    else if(ref==='proof')q.criteria[i].proof=val.trim();
+     else if(ref==='name')q.criteria[i].name=val;
+     else if(['title','info','prompt','model','source','skill'].includes(ref))q[ref]=val;
+     else return;
+@@ -109,6 +110,7 @@
+     return `<div class="au-rule">
+       <div class="row"><b>採点項目 ${i+1}</b><span id="au-max-${i}" class="au-max">${max(c)}点</span>
+         <div class="push row">${button('上へ','move',i,-1,!i)}${button('下へ','move',i,1,i===total-1)}${button('削除','remove',i)}</div></div>
++      ${field('満点時に別途確認する内容（任意）','proof.'+i,c.proof,0,'例　資料をどう比較するか。該当箇所の指定が必要になります。')}
+       ${field('項目名','name.'+i,c.name,0,'例　返済原資の見積もり')}
+       ${c.source||c.slide?'<p class="muted">'+esc(c.source||'スライド '+c.slide)+'</p>':''}
+       <div class="au-level au-key"><span>得点</span><span>この点を付ける条件・許容する別解</span></div>
+diff -ru baseline/src/cases.js src/cases.js
+--- baseline/src/cases.js	2027-01-01 19:51:11.374812916 +0900
++++ src/cases.js	2027-01-01 19:54:21.827671641 +0900
+@@ -7,7 +7,7 @@
+ cs:[
+ {skill:'数値の解釈',full:'両期の粗利率30%と約25.5%を示し低下を説明。妥当な丸めを認める。',part:'片期の正しい率、または粗利額30→28の減少だけを示す。',zero:'有効な計算なし、または増減方向を誤る。',task:'別の製造業2期分から粗利額と率を算出し、増収減益を説明する。',observe:'両期の分母を示し、額と率を混同せず低下幅を説明する。'},
+ {skill:'課題の仮説',full:'材料高の転嫁不足や低採算品への構成変化等を、粗利を押し下げる経路と結びつけ仮説として説明。',part:'原因候補を挙げるが利益とのつながりが不足、または未確認の主因を断定。',zero:'候補なし、または明示事実と矛盾。',task:'単価・原価・販売構成のどれが利益率に影響したかを仮説に分ける。',observe:'確認済みの事実と仮定を分け、利益に効く方向を説明する。'},
+-{skill:'検証の設計',full:'具体的な資料と、何をどう比較して仮説を確かめるかを示す。',part:'具体的な資料または比較方法の片方だけ。',zero:'両方なし、または無関係な確認。',task:'商品別売上と原価の明細を使い、価格転嫁不足と商品構成の影響を切り分ける。',observe:'同一商品・同一期間で単価と原価の増減を比較し、仮説を棄却する条件を言える。'},
++{skill:'検証の設計',proof:'資料をどう比較するか',full:'具体的な資料と、何をどう比較して仮説を確かめるかを示す。',part:'具体的な資料または比較方法の片方だけ。',zero:'両方なし、または無関係な確認。',task:'商品別売上と原価の明細を使い、価格転嫁不足と商品構成の影響を切り分ける。',observe:'同一商品・同一期間で単価と原価の増減を比較し、仮説を棄却する条件を言える。'},
+ {skill:'条件付き提案',full:'検証結果に応じて異なる具体策を二通り以上示す。',part:'実行可能な具体策を一つ示すが代替策か条件が不足。',zero:'提案なし、または抽象的な掛け声のみ。',task:'一律値上げを求める社長に対し、異なる二つの検証結果に応じた対応を提案する。',observe:'各結果に対応した実行手段と、実行を見送る条件を説明する。'}]},
+ {title:'設備投資と返済余力',
+ info:'潮見丘銀行｜楠野精機（金属加工）\n単位は百万円、年額。更新投資後の年間返済原資CFは、現状20に増分を加える。増分は計画時16、受注低迷時6。既存の元利返済18、新規の元利返済12。追加費用・税は原資に織り込み済み。新規受注の確度は未確認。',
+@@ -16,7 +16,7 @@
+ cs:[
+ {skill:'数値の解釈',full:'計画時は6余剰、低迷時は4不足を両方正しく示す。',part:'片方のみ正しい、または年間返済30の正しい合算のみ。',zero:'有効な計算なし、または不足を余剰とする。',task:'別の設備計画で返済原資から既存・新規返済を差し引き、2条件の余力を計算する。',observe:'両方の返済を含め、余剰・不足と金額を正しく説明できる。'},
+ {skill:'課題の仮説',full:'受注未達等の要因から稼働や入金の変化を通じてCFが不足する経路を仮説として説明。',part:'要因を挙げるがCFへの経路が不足、または未確認の原因を断定。',zero:'要因なし、または明示事実と矛盾。',task:'受注・稼働・入金のどこに不確実性があるかを図にする。',observe:'事実と仮定を分け、変化がCFに届くまでの経路を指摘する。'},
+-{skill:'検証の設計',full:'具体的な資料と、何をどう比較して仮説を確かめるかを示す。',part:'具体的な資料または比較方法の片方だけ。',zero:'両方なし、または無関係な確認。',task:'注文書と設備計画を突き合わせ、未確定の受注を除いた返済余力を再計算する。',observe:'確定と内示を区別し、計画比の差と返済不足になる条件を示す。'},
++{skill:'検証の設計',proof:'資料をどう比較するか',full:'具体的な資料と、何をどう比較して仮説を確かめるかを示す。',part:'具体的な資料または比較方法の片方だけ。',zero:'両方なし、または無関係な確認。',task:'注文書と設備計画を突き合わせ、未確定の受注を除いた返済余力を再計算する。',observe:'確定と内示を区別し、計画比の差と返済不足になる条件を示す。'},
+ {skill:'条件付き提案',full:'確認結果別に実行と延期・縮小等の異なる具体策を示す。',part:'投資の具体策を示すが代替策か条件が不足。',zero:'判断なし、または抽象的な掛け声のみ。',task:'受注確度が異なる2ケースについて社長と投資方針を相談する。',observe:'判断条件ごとに進め方を分け、見送り時の代替策を言える。'}]}
+ ],people:[]};
+ // 1人2問。各観点の引用を順に連結して答案を構成。無得点箇所の証拠は空にする。
+Only in src: decision.js
+diff -ru baseline/src/demo.js src/demo.js
+--- baseline/src/demo.js	2027-01-01 19:51:11.379447290 +0900
++++ src/demo.js	2027-01-01 19:54:21.827853337 +0900
+@@ -1,5 +1,5 @@
+ const Demo={
+- questions:()=>fixture.qs.map((x,n)=>({id:uid(),v:1,title:x.title,info:x.info,prompt:x.prompt,model:x.model,skill:'法人営業の事例分析',seed:n,source:'合成教材',criteria:x.cs.map(c=>({id:uid(),name:c.skill,levels:[c.zero,c.part,c.full].map((text,points)=>({points,text}))}))})),
++ questions:()=>fixture.qs.map((x,n)=>({id:uid(),v:1,title:x.title,info:x.info,prompt:x.prompt,model:x.model,skill:'法人営業の事例分析',seed:n,source:'合成教材',criteria:x.cs.map(c=>({id:uid(),name:c.skill,proof:c.proof||'',levels:[c.zero,c.part,c.full].map((text,points)=>({points,text}))}))})),
+  output(e){let j=e.job,items=[]
+  for(let a of e.answers.filter(a=>j.ids.includes(a.id))){let q=e.qs.find(q=>q.id===a.qid),n=q.seed,p=fixture.people.find(p=>p.id===a.person&&p.texts[n]===a.text)
+  if(!p)continue
+diff -ru baseline/src/domain.js src/domain.js
+--- baseline/src/domain.js	2027-01-01 19:51:11.385320458 +0900
++++ src/domain.js	2027-01-01 23:14:29.330722422 +0900
+@@ -14,7 +14,7 @@
+  check(distinct(order)&&order.length===e.qs.length&&e.qs.every(q=>order.includes(q.id)),'設問IDが一致しません。ひな型を再取得してください')
+  let answers=rows.flatMap(([person,...ts])=>{check(ids.includes(person)&&ts.length===order.length&&ts.every(textOK),'番号または答案に漏れがあります。空欄は［白紙］と明記してください')
+  return e.qs.map(q=>fresh(q,person,ts[order.indexOf(q.id)]))})
+- e.people.push(...ids);e.answers.push(...answers);e.job=null
++ e.people.push(...ids);e.answers.push(...answers)
+  }
+  function revise(e,d){
+  let q=copy(d.question),old=e.qs.find(x=>x.id===q.id)
+@@ -23,10 +23,10 @@
+  if(!old){q.v=1;e.qs.push(q);return}
+  check(!e.people.length||['info','prompt','model'].every(x=>q[x]===old[x]),'受付済みです。問題や資料の変更は試験を複製して行ってください')
+  e.history.push({q:old,answers:e.answers.filter(a=>a.qid===q.id)})
+- q.v=old.v+1;delete q.seed;e.qs[e.qs.indexOf(old)]=q;e.job=null
++ q.v=old.v+1;delete q.seed;e.qs[e.qs.indexOf(old)]=q
+  e.answers=e.answers.map(a=>{if(a.qid!==q.id)return a
+  let b=fresh(q,a.person,a.text,a.id,a.v);b.marks=b.marks.map(m=>{let c=q.criteria.find(x=>x.id===m.cid),o=old.criteria.find(x=>x.id===m.cid)
+- return o&&JSON.stringify(c.levels)===JSON.stringify(o.levels)?copy(a.marks.find(x=>x.cid===m.cid)):m})
++ return o&&c.proof===o.proof&&JSON.stringify(c.levels)===JSON.stringify(o.levels)?copy(a.marks.find(x=>x.cid===m.cid)):m})
+  if(b.marks.some(m=>m.points!==null))b.state='再確認';return b})
+  }
+  function validate(a,q,ms,ai=false){
+@@ -45,29 +45,54 @@
+  if(a.marks.some(m=>m.uncertain))r.push('採点案に疑義')
+  return r
+  }
+- function approve(a,q){validate(a,q,a.marks);if(flags(a).length||a.proposal&&a.marks.some(m=>m.points!==a.proposal.find(x=>x.cid===m.cid)?.points))check(textOK(a.memo),'確認箇所または修正理由を記録してください');a.state='確定';a.confirmed={basis:JSON.stringify(q),text:a.text,id:a.id,v:a.v,qid:q.id,qv:q.v,person:a.person,marks:copy(a.marks)}}
++ function missing(a,q){
++   return q.criteria.filter(c=>{
++     const m=a.marks.find(m=>m.cid===c.id)
++     return c.proof && m?.points===maxOf(c) && !(textOK(m.support)&&a.text.includes(m.support))
++   })
++ }
++ function complete(a,q){
++   for(const c of q.criteria){
++     const m=a.marks.find(x=>x.cid===c.id)
++     if(c.proof&&m?.points===maxOf(c)&&textOK(m.support)&&m.support.trim()===m.quote.trim())
++       check(textOK(a.memo)&&a.memo.trim()!==m.quote.trim(),'同じ箇所で両方の条件を満たす理由を判断メモに記録してください')
++   }
++   const c=missing(a,q)[0]
++   if(c)throw Error(c.name+' の満点条件「'+c.proof+'」の該当箇所を原文から指定するか、点数を見直してください')
++ }
++ function approve(a,q){validate(a,q,a.marks);complete(a,q);if(flags(a).length||a.proposal&&a.marks.some(m=>m.points!==a.proposal.find(x=>x.cid===m.cid)?.points))check(textOK(a.memo),'確認箇所または修正理由を記録してください');a.state='確定';a.confirmed={memo:a.memo,basis:JSON.stringify(q),text:a.text,id:a.id,v:a.v,qid:q.id,qv:q.v,person:a.person,marks:copy(a.marks)}}
+  function release(e){
+  check(e.people.length&&e.qs.length&&distinct(e.people)&&distinct(e.qs.map(q=>q.id))&&distinct(e.answers.map(a=>a.id))&&e.answers.length===e.people.length*e.qs.length,'対象者・設問・答案件数が一致しません')
+  let map=new Map(e.answers.map(a=>[JSON.stringify([a.person,a.qid]),a]))
+- return e.people.map(id=>e.qs.map(q=>{let a=map.get(JSON.stringify([id,q.id])),c=a?.confirmed;check(a&&settled(a)&&c&&c.basis===JSON.stringify(q)&&c.text===a.text&&c.id===a.id&&c.qid===q.id&&c.qv===q.v&&c.person===id&&c.v===a.v&&JSON.stringify(c.marks)===JSON.stringify(a.marks),'未確定・版違い・確認記録の不一致があります');validate(a,q,a.marks);return a}))
++ return e.people.map(id=>e.qs.map(q=>{let a=map.get(JSON.stringify([id,q.id])),c=a?.confirmed;check(a&&settled(a)&&c&&c.memo===a.memo&&c.basis===JSON.stringify(q)&&c.text===a.text&&c.id===a.id&&c.qid===q.id&&c.qv===q.v&&c.person===id&&c.v===a.v&&JSON.stringify(c.marks)===JSON.stringify(a.marks),'未確定・版違い・確認記録の不一致があります');validate(a,q,a.marks);complete(a,q);return a}))
++ }
++ // Storage revision protects writes. Input snapshots protect scoring decisions.
++ function stamp(a){return JSON.stringify([a.id,a.qid,a.person,a.v,a.text,a.generation||0])}
++ function pending(e,j,a,q){
++   return a.state==='未採点' && j.inputs[a.id]===stamp(a)
++     && j.bases[q.id]===JSON.stringify(q)
+  }
+  function job(e,subset,mode='grade',brief=''){
+  let ids=e.answers.filter(a=>a.state==='未採点'&&(!subset||subset.includes(a.id))).map(a=>a.id)
+  if(mode==='grade')check(ids.length,'処理対象がありません')
+- return {jobId:uid(),examId:e.id,rev:e.rev+1,mode,brief,ids:mode==='grade'?ids:[]}
++ const selected=new Set(ids)
++ const inputs=Object.fromEntries(e.answers.filter(a=>selected.has(a.id)).map(a=>[a.id,stamp(a)]))
++ const bases=Object.fromEntries(e.qs.map(q=>[q.id,JSON.stringify(q)]))
++ return {jobId:uid(),examId:e.id,rev:e.rev+1,mode,brief,ids:mode==='grade'?ids:[],inputs,bases}
+  }
+- function request(e){let j=e.job;return {...j,questions:e.qs.map(({id,v,title,info,prompt,model,criteria})=>({id,v,title,info,prompt,model,criteria:criteria.map(({id,name,levels})=>({id,name,levels}))})),answers:e.answers.filter(a=>j.ids.includes(a.id)).map(({id,v,qid,text})=>({id,v,qid,text}))}}
++ function request(e){let {inputs,bases,...j}=e.job;return {...j,questions:e.qs.map(({id,v,title,info,prompt,model,criteria})=>({id,v,title,info,prompt,model,criteria:criteria.map(({id,name,levels})=>({id,name,levels}))})),answers:e.answers.filter(a=>j.ids.includes(a.id)).map(({id,v,qid,text})=>({id,v,qid,text}))}}
+  function apply(e,out){
+- let j=e.job;check(j&&j.mode==='grade'&&j.jobId===out.jobId&&e.id===out.examId&&out.rev===j.rev&&e.rev===j.rev&&textOK(out.model)&&Array.isArray(out.items),'採点依頼または版が一致しません')
++ let j=e.job;check(j&&j.mode==='grade'&&j.jobId===out.jobId&&e.id===out.examId&&out.rev===j.rev&&textOK(out.model)&&Array.isArray(out.items),'採点依頼または版が一致しません')
+  let ids=new Set(j.ids),map=new Map();for(let x of out.items){check(ids.has(x.id),'依頼にない答案です');map.set(x.id,map.has(x.id)?{error:'応答重複'}:x)}
+  let report=e.answers.map(a=>{let x=map.get(a.id),q=e.qs.find(q=>q.id===a.qid),r={id:a.id,person:a.person,qid:a.qid}
+  if(!ids.has(a.id))return {...r,status:a.state==='保留'?'保留':'対象外'}
++ if(!q||!pending(e,j,a,q))return {...r,status:'変更済み',error:'依頼後に変更されたため適用しません'}
+  if(!x)return {...r,status:'未処理',error:'応答なし'}
+  try{check(!x.error&&a.id===x.id&&x.v===a.v&&x.qid===a.qid&&x.qv===q.v,x.error||'版が異なります');validate(a,q,x.marks,true)
+- a.proposal=copy(x.marks);a.marks=copy(x.marks);a.model=out.model;a.state='確認待ち';return {...r,status:'成功'}}
++ a.proposal=copy(x.marks);a.marks=x.marks.map(({cid,points,quote,reason,uncertain})=>({cid,points,quote,reason,uncertain}));a.model=out.model;a.state='確認待ち';return {...r,status:'成功'}}
+  catch(ex){return {...r,status:'失敗',error:ex.message}}})
+  check(report.filter(r=>ids.has(r.id)).length===ids.size,'対象件数不一致')
+- e.runs.push({job:j,model:out.model,report});e.job=null
++ const {inputs,bases,...record}=j;e.runs.push({job:record,model:out.model,report});e.job=null
+  }
+  function reset(e,answerId,allQuestions){
+    const chosen=e.answers.find(a=>a.id===answerId)
+@@ -78,9 +103,9 @@
+    e.answers=e.answers.map(a=>{
+      if(!affected.includes(a))return a
+      const q=e.qs.find(x=>x.id===a.qid)
+-     return fresh(q,a.person,a.text,a.id,a.v)
++     return {...fresh(q,a.person,a.text,a.id,a.v),generation:(a.generation||0)+1}
+    })
+-   e.job=null
++
+  }
+- return {reset,question,fresh,roster,revise,validate,flags,approve,release,job,request,apply}
++ return {missing,reset,question,fresh,roster,revise,validate,flags,approve,release,job,request,apply}
+ })()
+diff -ru baseline/src/exchange.js src/exchange.js
+--- baseline/src/exchange.js	2027-01-01 19:51:11.395887028 +0900
++++ src/exchange.js	2027-01-01 23:14:29.338450230 +0900
+@@ -13,8 +13,10 @@
+  check(valid()&&head.length===keys.length&&head[0]==='受験番号'&&keys[0]==='設問ID'&&qs.every((q,i)=>q&&q.title===head[i+1]),'設問または試験が異なります。最新のひな型を使用してください')
+  return write('答案受付 '+ids.length,a=>Domain.roster(a,ids,rows,qs.map(q=>q.id)),()=>{V.page=3;V.aid=null},valid)}
+ function resultBook(e){
+- let rows=Domain.release(e),detail=[['試験ID','試験版','受験番号','設問ID','基準版','答案ID','答案版','答案原文','項目ID','項目名','評点','配点','引用','判断メモ','案','案の理由','案の引用','採点方式・モデル']],r=[['受験番号',...e.qs.map(q=>q.title),'合計','満点']]
+- rows.forEach(as=>{r.push([as[0].person,...as.map(score),total(as.map(score)),total(e.qs.map(cap))]);as.forEach((a,n)=>e.qs[n].criteria.forEach(c=>{let m=a.marks.find(x=>x.cid===c.id),p=a.proposal?.find(x=>x.cid===c.id);detail.push([e.id,e.rev,a.person,a.qid,a.qv,a.id,a.v,a.text,c.id,c.name,m.points,maxOf(c),m.quote,a.memo,p?.points??'',p?.reason??'',p?.quote??'',a.model||'手動'])}))})
++ let rows=Domain.release(e),detail=[['試験ID','試験版','受験番号','設問ID','基準版','答案ID','答案版','答案原文','項目ID','項目名','評点','配点','引用','判断メモ','案','案の理由','案の引用','採点方式・モデル','満点時の確認','該当箇所','直前の基準版','前版の案','前版の引用（案）','前版の判断メモ','前版のモデル']],r=[['受験番号',...e.qs.map(q=>q.title),'合計','満点']]
++ const prev=new Map()
++ for(const h of e.history||[]) for(const a of h.answers||[]) prev.set(a.id,a)
++ rows.forEach(as=>{r.push([as[0].person,...as.map(score),total(as.map(score)),total(e.qs.map(cap))]);as.forEach((a,n)=>e.qs[n].criteria.forEach(c=>{let m=a.marks.find(x=>x.cid===c.id),p=a.proposal?.find(x=>x.cid===c.id);const prior=prev.get(a.id),old=prior&&prior.qv===a.qv-1&&prior.v===a.v&&prior.text===a.text?prior:null,proposal=old?.proposal?.find(x=>x.cid===c.id);detail.push([e.id,e.rev,a.person,a.qid,a.qv,a.id,a.v,a.text,c.id,c.name,m.points,maxOf(c),m.quote,a.memo,p?.points??'',p?.reason??'',p?.quote??'',a.model||'手動',c.proof||'',m.support||'',old?.qv??'',proposal?.points??'',proposal?.quote??'',old?.memo??'',old?.model??''])}))})
+  return book({得点:r,明細:detail})
+ }
+ async function output(){let valid=guard(),a=await Store.read(E.id);check(valid()&&a.rev===E.rev,'他の画面で変更されました');download(resultBook(a),'試験結果.xlsx')}
+diff -ru baseline/src/index.html src/index.html
+--- baseline/src/index.html	2027-01-01 19:51:11.390510575 +0900
++++ src/index.html	2027-01-01 23:16:51.836127854 +0900
+@@ -13,6 +13,10 @@
+ <script src="rubric.js"></script>
+ <script src="application.js"></script>
+ <script src="exchange.js"></script>
++<script src="workshop.js"></script>
++<script src="pilot.js"></script>
++<script src="insights.js"></script>
++<script src="decision.js"></script>
+ <script src="pages.js"></script>
+ <script src="review.js"></script>
+ <script>window.ready=boot()</script></html>
+\ No newline at end of file
+Only in src: insights.js
+diff -ru baseline/src/pages.js src/pages.js
+--- baseline/src/pages.js	2027-01-01 19:51:11.387223644 +0900
++++ src/pages.js	2027-01-01 19:56:57.654989454 +0900
+@@ -1,4 +1,4 @@
+-function listPage(){return '<main class="home"><div class="row"><h1>試験一覧</h1><span class="push muted">'+library.length+' 件</span></div><section class="panel row"><input id="name" aria-label="試験名" placeholder="試験名を入力　例　2027年度 法人営業RM資格試験">'+btn('＋ 新しい試験','create(0)','primary')+'</section>'+(library.length?table(['試験名','問題数','受付人数','未確定','操作'],library.map((a,n)=>[btn(a.name,'enter(\''+a.id+'\')','link'),a.qs.length,a.people.length,countLeft(a),btn('問題を複製','create(0,'+n+')')])):'')+'<section class="panel sample"><div class="eyebrow">操作練習</div><h2>法人営業の事例問題を試す</h2><p>港坂製菓の粗利率と楠野精機の返済余力を扱います。</p><div class="row">'+btn('未採点の12名で始める','create(1)','primary')+btn('問題と採点基準を編集する','create(2)')+'</div></section></main>'}
++function listPage(){return '<main class="home"><div class="row"><h1>試験一覧</h1><span class="push muted">'+library.length+' 件</span></div><section class="panel row"><input id="name" aria-label="試験名" placeholder="試験名を入力　例　2027年度 法人営業RM資格試験">'+btn('＋ 新しい試験','create(0)','primary')+'</section>'+(library.length?table(['試験名','問題数','受付人数','未確定','操作'],library.map((a,n)=>[btn(a.name,'enter(\''+a.id+'\')','link'),a.qs.length,a.people.length,countLeft(a),btn('問題を複製','create(0,'+n+')')])):'')+'<section class="panel sample"><div class="eyebrow">採点演習　12名・1問</div><h2>貸切バス会社からの増車相談</h2><p>採点案を答案と照合し、根拠が不足している場合は点数を修正してください。演習には固定の採点案を使用します。</p><div class="row">'+btn('採点案を確認する','create(3)','primary')+btn('別解を含む改訂案を開く','create(4)')+'</div></section><section class="panel sample"><div class="eyebrow">操作練習</div><h2>法人営業の事例問題を試す</h2><p>港坂製菓の粗利率と楠野精機の返済余力を扱います。</p><div class="row">'+btn('未採点の12名で始める','create(1)','primary')+btn('問題と採点基準を編集する','create(2)')+'</div></section></main>'}
+ const switcher=()=>select('設問',E.qs.map((q,n)=>[q.id,'第'+(n+1)+'問　'+q.title]),V.qid,"change({qid:this.value,aid:null,cid:null,search:'',filter:'全件'})")
+ function questions(){let q=currentQ();return '<div class="row">'+(q?switcher()+pill('第'+q.v+'版')+btn('前に移動','moveQ(-1)','',q===E.qs[0])+btn('後に移動','moveQ(1)','',q===E.qs.at(-1)):'')+btn('＋ 問題を追加','edit(true)','push',!!E.people.length)+(q?btn('問題・基準を編集','edit()','primary'):'')+'</div>'+(q?'<div class="split"><section class="panel"><h2>'+esc(q.title)+'</h2><p>'+esc(q.skill)+'</p><h3>事例・財務資料</h3><p class="source">'+esc(q.info)+'</p><h3>問題文</h3><p>'+esc(q.prompt)+'</p><h3>模範解答</h3><p>'+esc(q.model)+'</p></section><section class="panel"><h2>採点基準　'+cap(q)+'点</h2>'+rules(q)+'<p>'+esc(q.source)+'</p>'+btn('試行採点へ','change({page:1})')+'</section></div>':'<section class="panel">「問題を追加」で資料や採点表を取り込めます。</section>')+'<details><summary>変更履歴</summary>'+E.logs.slice().reverse().map(l=>'<p>'+esc(l.at+'　'+l.event)+'</p>').join('')+'</details>'}
+ function difference(){let {question:q,original:o}=D;return '<div class="row"><h2>変更内容の確認</h2>'+btn('編集に戻る','preview=false;render()','push')+btn('保存する','commit()','primary')+'</div><p class="warn">保存すると、この設問を再確認する答案は '+E.people.length+'件。変更した項目は点と引用を旧版に保管し、採点し直します。他の設問は変わりません。</p><div class="split">'+[o,q].map((a,n)=>'<section class="panel"><h2>'+(n?'変更後':'変更前')+'</h2>'+(a?'<h3>'+esc(a.title)+'</h3><p>'+esc(a.skill)+'</p><p>'+esc(a.prompt)+'</p>'+promptInfo(a)+rules(a):'新規')+'</section>').join('')+'</div>'}
+@@ -6,9 +6,9 @@
+ function trialSave(){let q=currentQ(),text=$('sample').value;check(textOK(text),'答案を入力してください');let marks=q.criteria.map(c=>{let x=$('x'+c.id).value,y=$('y'+c.id).value;check(x&&y,'点数を選択してください');return {cid:c.id,x,y,name:c.name}});let diff=marks.filter(m=>m.x!==m.y).map(m=>m.name+' '+m.x+'→'+m.y).join('、');return write('試行採点',a=>a.trials.unshift({qid:q.id,v:q.v,text,marks,diff:(diff?'想定点と異なる項目　'+diff:'全項目一致')+oldTrial(q,text,marks)}))}
+ function intake(){return '<div class="split"><section class="panel"><h2>提出者名簿と答案を照合</h2><label>受験番号（1行に1名）<textarea id="roster" rows="8"></textarea></label><p>ひな型の先頭2行を残し、3行目から貼り付けます。番号は文字列で、白紙は［白紙］と記入してください。</p><div class="row">'+btn('ひな型を保存','template()')+upload('Excelを照合して追加','receive','.xlsx')+'</div></section><section class="panel"><h2>受付済み　'+E.people.length+'名</h2><p>'+esc(E.people.join('　'))+'</p>'+btn('採点へ','change({page:3})','primary')+'</section></div>'}
+ function analysis(){let q=currentQ(),r=E.answers.filter(a=>a.qid===q.id&&settled(a)),by=V.results||'item'
+- let body=by==='item'?E.qs.map((qq,n)=>{let rows=E.answers.filter(a=>a.qid===qq.id&&settled(a));return '<section class="panel"><h2>第'+(n+1)+'問　'+esc(qq.title)+'　'+(rows.length?(total(rows.map(score))/rows.length).toFixed(1):'—')+' / '+cap(qq)+'点　<small>確定 '+rows.length+' 名</small></h2>'+table(['項目','平均 / 配点','得点別の人数・答案','案から修正'],qq.criteria.map(c=>{
++ let body=by==='changes'?findings(q,r):by==='item'?E.qs.map((qq,n)=>{let rows=E.answers.filter(a=>a.qid===qq.id&&settled(a));return '<section class="panel"><h2>第'+(n+1)+'問　'+esc(qq.title)+'　'+(rows.length?(total(rows.map(score))/rows.length).toFixed(1):'—')+' / '+cap(qq)+'点　<small>確定 '+rows.length+' 名</small></h2>'+table(['項目','平均 / 配点','得点別の人数・答案','案から修正'],qq.criteria.map(c=>{
+  let m=a=>a.marks.find(x=>x.cid===c.id),changes=rows.filter(a=>a.proposal&&a.proposal.find(x=>x.cid===c.id).points!==m(a).points)
+  return [esc(c.name),rows.length?(total(rows.map(a=>m(a).points))/rows.length).toFixed(1)+' / '+maxOf(c):'—',c.levels.map(l=>{let group=rows.filter(a=>m(a).points===l.points);return group.length?'<details><summary>'+l.points+'点　'+group.length+'名</summary>'+esc(l.text)+'<div>'+group.map(a=>jump(a)).join('')+'</div></details>':''}).join(''),changes.length?'<details><summary>'+changes.length+'名</summary>'+changes.map(a=>jump(a)+esc(a.memo)).join('')+'</details>':'—']}))+'</section>'}).join(''):table(['番号','答案','得点','案からの変更理由'],r.map(a=>[jump(a),esc(a.text.slice(0,100)),score(a),esc(a.memo)]))
+- return '<div class="row">'+switcher()+btn('項目ごとの集計',"change({results:'item'})",by==='item'?'selected':'')+btn('答案別の明細',"change({results:'row'})",by==='row'?'selected':'')+btn('Excelで出力','output()','primary push',!E.people.length||countLeft(E)>0)+'</div>'+(countLeft(E)?'<div class="warn row">確定済みだけを集計しています。'+btn('未確定の答案へ','V.page=3;nextUnfinished()')+'</div>':'')+body+'<section class="panel"><h2>次回の出題に向けた見直し</h2><p>'+esc(q.title)+'　設問の不足や別解の扱いを記録します。</p><textarea id="note" aria-label="改善メモ"></textarea>'+btn('記録する','noteSave()')+btn('問題と基準へ','change({page:0})')+E.notes.filter(t=>t.id===q.id).map(t=>'<p>'+esc(t.note)+'</p>').join('')+'</section>'}
++ return '<div class="row">'+switcher()+btn('項目ごとの集計',"change({results:'item'})",by==='item'?'selected':'')+btn('答案別の明細',"change({results:'row'})",by==='row'?'selected':'')+btn('採点案の修正理由',"change({results:'changes'})",by==='changes'?'selected':'')+btn('Excelで出力','output()','primary push',!E.people.length||countLeft(E)>0)+'</div>'+(countLeft(E)?'<div class="warn row">確定済みだけを集計しています。'+btn('未確定の答案へ','V.page=3;nextUnfinished()')+'</div>':'')+body+'<section class="panel"><h2>次回の出題に向けた見直し</h2><p>'+esc(q.title)+'　設問の不足や別解の扱いを記録します。</p><textarea id="note" aria-label="改善メモ"></textarea>'+btn('記録する','noteSave()')+btn('問題と基準へ','change({page:0})')+E.notes.filter(t=>t.id===q.id).map(t=>'<p>'+esc(t.note)+'</p>').join('')+'</section>'}
+ function jump(a){return btn(a.person,"change({page:3,mode:'one',search:'',filter:'全件',qid:'"+a.qid+"',aid:'"+a.id+"'})",'link')}
+ function noteSave(){let note=$('note').value;check(textOK(note),'メモを入力してください');return write('出題メモ',a=>a.notes.push({id:V.qid,note}))}
+Only in src: pilot.js
+diff -ru baseline/src/ppt.js src/ppt.js
+--- baseline/src/ppt.js	2027-01-01 19:51:11.383030891 +0900
++++ src/ppt.js	2027-01-01 19:56:02.046786681 +0900
+@@ -62,37 +62,74 @@
+   const lookup=new Map(all(rels,'Relationship').map(r=>[r.getAttribute('Id'),r.getAttribute('Target')]))
+   const slides=all(order,'sldId')
+   check(slides.length && slides.length<=100,'1〜100枚のスライドを指定してください。')
+-  const textOf=el=>all(el,'p').map(p=>all(p,'t').map(t=>t.textContent).join('')).filter(Boolean).join('\n').trim()
++  const textOf=el=>all(el,'p').map(p=>Array.from(p.getElementsByTagNameNS('*','*'))
++    .map(t=>t.localName==='t'?t.textContent:t.localName==='br'?'\n':'').join('')).join('\n').trim()
++  const norm=x=>(x||'').normalize('NFKC').replace(/\s/g,'')
++  const seen=new Map()
+   for(const [i,s] of slides.entries()){
+     const target=lookup.get(s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id'))
+     check(target&&/^(?:\/ppt\/)?slides\/slide\d+\.xml$/.test(target))
+     const path=target.startsWith('/')?target.slice(1):'ppt/'+target
+     const slide=await parse(path)
+     const n=i+1,prefix='スライド'+n+'　'
+-    for(const el of all(slide,'sp')){
+-      const txt=textOf(el)
+-      if(txt) notes.push(prefix+txt)
++    const shapes=all(slide,'sp').map(textOf)
++    const old=shapes.some(x=>/^(?:【|\[)?(?:旧版|旧資料|改訂前|廃止版|使用禁止)/.test(norm(x)))
++    const hidden=/^(0|false)$/.test(slide.documentElement.getAttribute('show'))
++    if(old||hidden)warnings.push(prefix+(old?'旧版の可能性':'非表示')+'。表は未取込。原文から採用版を確認してください。')
++    else if(shapes.some(x=>/改訂|新版|変更後/.test(x)))warnings.push(prefix+'改訂の記載あり。採用版を確認してください。')
++    const totals=[]
++    for(const [k,txt] of shapes.entries()){
++      if(!txt)continue
++      const loc=prefix+'図形'+(k+1)+'　'
++      notes.push(loc+txt)
++      if(/脚注|例外|別解|但し|ただし|※|除外|認める/.test(txt))warnings.push(loc+'脚注・例外の適用範囲を確認してください。')
++      for(const m of norm(txt).matchAll(/(?:総配点|総計|合計|満点)[:=]?(\d+)点/g))totals.push([loc,Number(m[1])])
+     }
+-    if(['pic','chart','oleObj','relIds','blip'].some(tag=>all(slide,tag).length))warnings.push(prefix+'画像・グラフ・埋込データは読み取れません。元資料を照合してください。')
++    if(shapes.some(Boolean))warnings.push(prefix+'図形の文字は原文のみ保存。採点項目には未反映です。')
++    if(['pic','chart','oleObj','relIds','blip','graphicData'].some(tag=>all(slide,tag).some(el=>tag!=='graphicData'||!all(el,'tbl').length)))warnings.push(prefix+'画像・グラフ・埋込データは読み取れません。元資料を照合してください。')
++    let slideSum=0
+     for(const [tableIndex,tbl] of all(slide,'tbl').entries()){
+-      const [head,...lines]=all(tbl,'tr').map(tr=>all(tr,'tc').map(textOf))
+-      if(!head||!/^項目名$|^採点項目$|^項目$/.test(head[0])||!/^満点$|^配点$/.test(head[1])||!/^満点(の)?基準$/.test(head[2])){
+-        warnings.push(prefix+'表の先頭3列が「項目名・満点・満点基準」と一致しないため未取込。')
++      const place=prefix+'表'+(tableIndex+1)+'　'
++      const data=all(tbl,'tr').map(tr=>all(tr,'tc').map(textOf))
++      data.forEach((r,j)=>notes.push(place+(j+1)+'行目　'+r.join(' ｜ ')))
++      if(old||hidden)continue
++      const [head=[],...lines]=data
++      const patterns=[/^(項目名|採点項目|項目|評価項目|観点)$/, /^(満点|配点|点数)(\(点\))?$/, /^(満点(の)?基準|満点条件|満点時の基準)$/, /^部分点((の)?基準|条件)?$/, /^(0|零)点((の)?基準|条件)?$/]
++      const map=patterns.map(re=>head.flatMap((x,k)=>re.test(norm(x))?[k]:[]))
++      if(map.some((m,k)=>m.length>1||k<3&&!m.length)||!lines.length){
++        warnings.push(place+'未対応の書式・列重複・空表のため未取込。項目名・満点・満点基準を確認してください。')
+         continue
+       }
+-      const partial=head.findIndex(x=>/部分点/.test(x)),zero=head.findIndex(x=>/[0０]点/.test(x))
+-      if(head.length>3+Number(partial>=0)+Number(zero>=0))warnings.push(prefix+'未対応の列があります。原表を確認してください。')
++      const indices=map.flat()
++      head.forEach((x,k)=>{if(!indices.includes(k))warnings.push(place+(k+1)+'列目「'+x+'」は未対応。原文を確認してください。')})
++      let sum=0
++      const sums=[]
+       for(const [j,cols] of lines.entries()){
+-        const [name,points,full]=cols
+-        const max=Number(points?.normalize('NFKC').replace(/点$/,''))
+-        if(!name||!full||!Number.isSafeInteger(max)||max<1){
+-          warnings.push(prefix+'表の'+(j+2)+'行目は項目・満点・基準を確認できず未取込。')
++        const loc=place+(j+2)+'行目　'
++        const [name,points,full,part,zero]=map.map(([k])=>cols[k]||'')
++        const val=points.normalize('NFKC').replace(/\s*点$/,'').trim()
++        const max=/^\d+$/.test(val)?Number(val):NaN
++        if(cols.some(x=>/例外|脚注|別解|※|ただし/.test(x)))warnings.push(loc+'脚注・例外を原文と照合してください。')
++        if(/^(合計|総計|計|総配点|小計)$/.test(norm(name))){
++          if(norm(name)==='小計'||!Number.isSafeInteger(max))warnings.push(loc+'小計または合計を手動で照合してください。')
++          else sums.push([loc,max])
+           continue
+         }
+-        rows.push([name,max,full,cols[partial]||'',cols[zero]||'',n,tableIndex+1,j+2])
+-        if(!cols[zero]||(max>1&&!cols[partial]))warnings.push(prefix+name+'の未記載の水準を補ってください。')
++        if(cols.length!==head.length||!name||!full||!Number.isSafeInteger(max)||max<1||max>10000){
++          warnings.push(loc+'列数・項目・満点・基準を確認できず未取込。')
++          continue
++        }
++        if(seen.has(norm(name)))warnings.push(loc+name+' は '+seen.get(norm(name))+'と重複。改訂前後の二重計上を確認してください。')
++        else seen.set(norm(name),loc)
++        rows.push([name,max,full,part,zero,n,tableIndex+1,j+2])
++        sum+=max
++        if(!zero||(max>1&&!part))warnings.push(loc+name+'の未記載の水準を補ってください。')
++        if(part)warnings.push(loc+(max===1?'部分点は未反映です。':'部分点の点数を確認してください。'))
+       }
++      slideSum+=sum
++      for(const [loc,value] of sums)if(value!==sum)warnings.push(loc+'合計不一致。記載 '+value+'点、表の取込分 '+sum+'点。')
+     }
++    for(const [loc,value] of totals)if(value!==slideSum)warnings.push(loc+'合計不一致。記載 '+value+'点、スライドの取込分 '+slideSum+'点。')
+   }
+   warnings.push('発表者ノート・マスター上の文字・図の内容は対象外です。脚注と例外は元スライドと照合してください。')
+   if(!rows.length)throw Error(warnings.join(' ')+' 取り込める採点項目がありません。')
+diff -ru baseline/src/review.js src/review.js
+--- baseline/src/review.js	2027-01-01 19:51:11.397044109 +0900
++++ src/review.js	2027-01-01 19:56:57.655349206 +0900
+@@ -1,27 +1,31 @@
+-const modes={one:'答案ごと',pair:'2名を比較',item:'項目ごと',risk:'要確認を優先'}
+-function risk(a){return !settled(a)&&(Domain.flags(a).length||a.state==='保留')?1:0}
++const modes={one:'答案ごと',inspect:'基準と照合',pair:'2名を比較',item:'項目ごと',risk:'要確認を優先'}
++function risk(a){return !settled(a)&&(Domain.missing(a,E.qs.find(q=>q.id===a.qid)).length||Domain.flags(a).length||a.state==='保留')?1:0}
+ function rosterView(){let r=E.answers.filter(a=>a.qid===V.qid&&(!V.search||a.person.toLowerCase().includes(V.search.toLowerCase()))&&(!V.filter||V.filter==='全件'||a.state===V.filter))
+  if(V.mode==='risk')r.sort((a,b)=>risk(b)-risk(a));return r}
+ function chooseMode(m){V.mode=m;if(m==='risk')V.aid=null;render()}
+ function locate(s){V.search=s;V.aid=null;render();$('find').focus();$('find').setSelectionRange(s.length,s.length)}
+ function pageBy(dir){let r=rosterView(),n=Math.max(0,r.findIndex(a=>a.id===V.aid)),step=V.mode==='pair'?2:V.mode==='item'?5:1;V.aid=r[Math.min(r.length-1,Math.max(0,n+dir*step))]?.id;render()}
+-function setMark(id,cid,f,x){let a=stage(id);if(cid){let m=a.marks.find(m=>m.cid===cid);m[f]=x;if(f==='points'&&x===0)m.quote=''}else a.memo=x;a.state='編集中';dirty()}
++function setMark(id,cid,f,x){let a=stage(id);if(cid){let m=a.marks.find(m=>m.cid===cid);m[f]=x;if(f==='points'&&x===0)m.quote='';if(f==='points'||f==='quote')delete m.support}else a.memo=x;a.state='編集中';dirty()}
+ function pick(id,cid,n){setMark(id,cid,'points',n);let other=V.mode==='item'&&!!document.getElementById('more'+id+cid);if(!other)V.cid=cid;render();if(other)return openRest(id,cid);document.getElementById('m'+id+cid)?.querySelector('.selected')?.focus({preventScroll:true})}
+-function quote(id,cid){let t=String(getSelection());check(t&&getA(id).text.includes(t),'引用する箇所を答案から選択してください');setMark(id,cid,'quote',t);V.cid=cid;render()}
++function quote(id,cid,field='quote'){let t=String(getSelection());check(t&&getA(id).text.includes(t),'引用する箇所を答案から選択してください');setMark(id,cid,field,t);V.cid=cid;render()}
+ function criterion(a,c,expanded=false){let m=a.marks.find(x=>x.cid===c.id),p=a.proposal?.find(x=>x.cid===c.id),l=c.levels.find(x=>x.points===m.points),args="'"+a.id+"','"+c.id+"'"
+-return '<div class="criterion" id="'+(expanded?'more':'m')+a.id+c.id+'"><div class="row"><strong>'+esc(c.name)+'</strong><div class="row push scale">'+c.levels.map(x=>btn(x.points+'点','pick('+args+','+x.points+')',m.points===x.points?'selected':'')).join('')+'</div></div><div class="condition">'+esc(l?.text||'点数を選択してください')+'</div>'+(p?'<div class="muted">案 '+p.points+'点　'+(p.uncertain?'要確認　':'')+(p.reason===l?.text?'':esc(p.reason))+(m.quote!==p.quote?'　元の引用　'+esc(p.quote):'')+'</div>':'')+'<details class="levels"><summary>全水準の条件</summary>'+c.levels.map(s=>'<p><b>'+s.points+'点</b>　'+esc(s.text)+'</p>').join('')+'</details><div class="row"><textarea rows="1" aria-label="'+esc(c.name)+'の引用" placeholder="加点の根拠を引用" oninput="setMark('+args+',\'quote\',this.value)">'+esc(m.quote)+'</textarea>'+btn('選択文を引用','quote('+args+')','link')+'</div></div>'}
++return '<div class="criterion" id="'+(expanded?'more':'m')+a.id+c.id+'"><div class="row"><strong>'+esc(c.name)+'</strong><div class="row push scale">'+c.levels.map(x=>btn(x.points+'点','pick('+args+','+x.points+')',m.points===x.points?'selected':'')).join('')+'</div></div><div class="condition">'+esc(l?.text||'点数を選択してください')+'</div>'+(p?'<div class="muted">案 '+p.points+'点　'+(p.uncertain?'要確認　':'')+(p.reason===l?.text?'':esc(p.reason))+(m.quote!==p.quote?'　元の引用　'+esc(p.quote):'')+'</div>':'')+'<details class="levels"><summary>全水準の条件</summary>'+c.levels.map(s=>'<p><b>'+s.points+'点</b>　'+esc(s.text)+'</p>').join('')+'</details><div class="row"><textarea rows="1" aria-label="'+esc(c.name)+'の引用" placeholder="加点の根拠を引用" oninput="setMark('+args+',\'quote\',this.value)">'+esc(m.quote)+'</textarea>'+btn('選択文を引用','quote('+args+')','link')+'</div>'+proofBox(a,c,m,args)+'</div>'}
+ function paper(a,q){let z=a.marks.find(m=>m.cid===V.cid)?.quote||a.marks.find(m=>m.quote)?.quote,t=esc(a.text);if(z&&a.text.includes(z)){let i=a.text.indexOf(z);t=esc(a.text.slice(0,i))+'<mark>'+esc(z)+'</mark>'+esc(a.text.slice(i+z.length))}
+  return '<div class="row"><h2>'+esc(a.person)+'</h2>'+pill(a.state)+'<strong class="push points">'+score(a)+' / '+cap(q)+'</strong></div><p class="answer">'+t+'</p>'+(Domain.flags(a).length?'<div class="warn">'+Domain.flags(a).join('、')+'　'+esc(q.criteria.filter(c=>a.marks.some(m=>m.cid===c.id&&m.uncertain)).map(c=>c.name).join('、'))+'。根拠と条件を照合してください。</div>':'')+'<input aria-label="判断理由" placeholder="修正・確認・保留の理由" value="'+esc(a.memo)+'" oninput="setMark(\''+a.id+'\',null,null,this.value)"><details><summary>再採点・原文の差し替え・過去の採点</summary><div class="row">'+btn('この1問を再採点',"reopenMark('"+a.id+"',false)")+btn('この人の全問を再採点',"reopenMark('"+a.id+"',true)")+''+btn('原文を差し替える',"replaceAnswer('"+a.id+"')")+'</div>'+E.history.flatMap(t=>t.answers||[t.answer]).filter(b=>b?.id===a.id).map(b=>'<p>答案 第'+b.v+'版　基準 第'+b.qv+'版　'+score(b)+'点\n'+esc(b.text)+'\n'+esc(b.marks.map(m=>m.quote).join('／'))+'</p>').join('')+'</details>'}
+ function decide(a,item=false){return '<footer>'+btn('保留',"saveMark('"+a.id+"','保留')")+btn('途中保存',"saveMark('"+a.id+"','再確認')")+(item?'<details><summary>全項目を確認</summary>'+currentQ().criteria.filter(c=>c.id!==(V.cid||currentQ().criteria[0].id)).map(c=>criterion(a,c,true)).join(''):'')+btn('確定する',"saveMark('"+a.id+"','確定')",'primary')+(item?'</details>':'')+'</footer>'}
+ function batchPanel(){let last=E.runs.at(-1),r=last?.report||[],failed=r.filter(x=>['失敗','未処理'].includes(x.status))
+ const has=E.answers.filter(a=>a.state==='未採点').length
+-return (has||E.job?'<div class="row run">未採点 '+has+'件　'+btn('教材の採点案を表示','newRun(false,true)','',!E.qs.some(q=>q.seed!==undefined))+btn('AI依頼ファイルを保存','newRun()')+upload('結果を取込','incomingAI','.json')+'<small>外部実行用ファイル方式</small>'+(E.job?pill(E.job.ids.length+' 件の結果待ち'):'')+'</div>':'')+(last?'<details class="batch" '+(failed.length?'open':'')+'><summary>直近の処理　'+esc(last.model)+'　対象 '+last.job.ids.length+'件　'+['成功','未処理','失敗','保留','対象外'].map(s=>s+' '+r.filter(x=>x.status===s).length).join('　')+'</summary>'+(failed.length?btn('失敗・未処理のみ再依頼','newRun(true)'):'')+failed.map(x=>'<p>'+esc(x.person+'　'+E.qs.find(q=>q.id===x.qid)?.title+'　'+x.error)+'</p>').join('')+'</details>':'')}
++return (has||E.job?'<div class="row run">未採点 '+has+'件　'+btn('教材の採点案を表示','newRun(false,true)','',!E.qs.some(q=>q.seed!==undefined))+btn('AI依頼ファイルを保存','newRun()')+upload('結果を取込','incomingAI','.json')+'<small>外部実行用ファイル方式</small>'+(E.job?pill(E.job.ids.length+' 件の結果待ち'):'')+'</div>':'')+(last?'<details class="batch" '+(failed.length||r.some(x=>x.status==='変更済み')?'open':'')+'><summary>直近の処理　'+esc(last.model)+'　対象 '+last.job.ids.length+'件　'+['成功','未処理','失敗','変更済み','保留','対象外'].map(s=>s+' '+r.filter(x=>x.status===s).length).join('　')+'</summary>'+(failed.length?btn('失敗・未処理のみ再依頼','newRun(true)'):'')+r.filter(x=>x.error).map(x=>'<p>'+esc(x.person+'　'+E.qs.find(q=>q.id===x.qid)?.title+'　'+x.error)+'</p>').join('')+'</details>':'')}
+ function review(){
+  if(!E.answers.length)return '<section class="panel">'+btn('答案を取り込む','change({page:2})')+'</section>'
+  let q=currentQ(),r=rosterView(),mode=V.mode||'one',n=Math.max(0,r.findIndex(x=>x.id===V.aid));V.aid=r[n]?.id;let count=mode==='pair'?2:mode==='item'?5:1,as=r.slice(n,n+count).map(a=>temp?.[a.id]||a),c=q.criteria.find(c=>c.id===V.cid)||q.criteria[0]
+  let top='<div class="row toolbar">'+switcher()+pill('基準 第'+q.v+'版')+'<div class="row push">'+Object.entries(modes).map(([key,t])=>btn(t,"chooseMode('"+key+"')",key===mode?'selected':'')).join('')+'</div></div>'+batchPanel()+'<div class="row toolbar"><input id="find" aria-label="番号検索" placeholder="受験番号を検索" value="'+esc(V.search)+'" oninput="locate(this.value)">'+select('状態',['全件','未採点','確認待ち','再確認','保留','確定'].map(x=>[x,x]),V.filter,"V.filter=this.value;V.aid=null;render()")+'<span role="status">'+(r.length?(n+1)+'–'+Math.min(n+count,r.length):0)+' / '+r.length+'件</span>'+btn('前へ','pageBy(-1)','',!n)+btn('次へ','pageBy(1)','',n+count>=r.length)+(mode==='item'?select('採点項目',q.criteria.map(c=>[c.id,c.name]),c.id,"V.cid=this.value;render()"):'')+'<small class="push">Alt ＋ ← → で移動</small></div>'
+  if(!as.length)return top+'<section class="panel">該当する答案はありません。</section>'
+  if(!E.answers.some(a=>a.qid===q.id&&!settled(a)))top+='<div class="complete row">この設問は全員確定しました。'+btn(countLeft(E)?'残りの答案へ':'結果と分析へ','nextUnfinished()','primary')+'</div>'
++ if(mode==='inspect'){
++   V.cid=c.id
++   return top+decisionView(q,as[0],c.id)
++ }
+  let a=as[0],context='<p class="question">'+esc(q.prompt)+'</p>'+promptInfo(q)
+  if(mode==='pair'||mode==='item')return top+context+'<div class="'+mode+'">'+as.map(x=>'<section class="panel"><div>'+paper(x,q)+'</div><div>'+(mode==='pair'?q.criteria:[c]).map(l=>criterion(x,l)).join('')+decide(x,mode==='item')+'</div></section>').join('')+'</div>'
+  return top+'<div class="desk"><aside>'+r.slice(Math.max(0,n-5),n+16).map(x=>btn(x.person+'　'+(risk(x)?'要確認':x.state),"V.aid='"+x.id+"';render()",a.id===x.id?'selected':'')).join('')+'</aside><section class="panel read">'+context+paper(a,q)+'</section><section class="panel grade"><div class="row"><h2>採点基準</h2><small class="push">'+esc(a.model||'手動採点')+'</small></div>'+q.criteria.map(l=>criterion(a,l)).join('')+decide(a)+'</section></div>'
+@@ -37,3 +41,7 @@
+  const el=document.getElementById('more'+id+cid)
+  if(el){el.closest('details').open=true;el.querySelector('.selected')?.focus({preventScroll:true})}
+ }
++function proofBox(a,c,m,args){
++ if(!c.proof||m.points!==maxOf(c))return ''
++ return '<div class="proof"><b>満点の根拠　'+esc(c.proof)+'</b><div class="row"><textarea rows="2" aria-label="満点の根拠" placeholder="該当箇所を答案から引用" oninput="setMark('+args+',\'support\',this.value)">'+esc(m.support)+'</textarea>'+btn('選択文を指定',"quote("+args+",'support')",'link')+'</div></div>'
++}
+diff -ru baseline/src/rubric.js src/rubric.js
+--- baseline/src/rubric.js	2027-01-01 19:51:11.396384654 +0900
++++ src/rubric.js	2027-01-01 19:54:21.828636667 +0900
+@@ -1,9 +1,9 @@
+ // A portable problem workbook. All ids are assigned locally on import.
+-const rubricHeader=['項目番号','項目名','得点','条件','出典']
++const rubricHeader=['項目番号','項目名','得点','条件','出典','満点時の確認']
+ function problemBook(q){
+  const rows=[['設問名','能力','事例資料','問題文','模範解答','資料・脚注'],
+  [q.title,q.skill,q.info,q.prompt,q.model,q.source],rubricHeader]
+- q.criteria.forEach((c,i)=>c.levels.forEach(l=>rows.push([i+1,c.name,l.points,l.text,c.source||''])))
++ q.criteria.forEach((c,i)=>c.levels.forEach(l=>rows.push([i+1,c.name,l.points,l.text,c.source||'',c.proof||''])))
+  return book({問題と基準:rows})
+ }
+ async function importProblem(file){
+@@ -17,15 +17,15 @@
+    }))
+    check(q.criteria.length,'採点表が空です')
+  }else{
+-   check(matches(rows[0],['設問名','能力','事例資料','問題文','模範解答','資料・脚注'])&&matches(rows[2],rubricHeader)&&rows[1].length<=6,'問題と基準のExcelを使用してください')
++   check(matches(rows[0],['設問名','能力','事例資料','問題文','模範解答','資料・脚注'])&&(matches(rows[2],rubricHeader)||matches(rows[2],rubricHeader.slice(0,5)))&&rows[1].length<=6,'問題と基準のExcelを使用してください')
+    const [title,skill,info,prompt,model,source='']=rows[1]
+    const items=new Map()
+    for(const row of rows.slice(3)){
+-     const [key,name,points,text,origin='']=row
+-     check(row.length<=5&&textOK(key)&&/^\d+$/.test(points),'項目番号・得点・列数を確認してください')
+-     if(!items.has(key))items.set(key,{id:uid(),name,source:origin,levels:[]})
++     const [key,name,points,text,origin='',proof='']=row
++     check(row.length<=6&&textOK(key)&&/^\d+$/.test(points),'項目番号・得点・列数を確認してください')
++     if(!items.has(key))items.set(key,{id:uid(),name,source:origin,proof,levels:[]})
+      const c=items.get(key)
+-     check(c.name===name&&c.source===origin,'同じ番号に異なる項目や出典があります')
++     check(c.name===name&&c.source===origin&&c.proof===proof,'同じ番号に異なる項目や出典があります')
+      c.levels.push({points:Number(points),text})
+    }
+    Object.assign(q,{title,skill,info,prompt,model,source,criteria:[...items.values()]})
+diff -ru baseline/src/storage.js src/storage.js
+--- baseline/src/storage.js	2027-01-01 19:51:11.378577083 +0900
++++ src/storage.js	2027-01-01 19:52:54.687945799 +0900
+@@ -1,7 +1,7 @@
+ const Store=(()=>{
+  let conn
+  async function open(){if(conn)return conn
+- return conn=await new Promise((resolve,reject)=>{let r=indexedDB.open('rm-office-v5'+location.search,1);r.onupgradeneeded=()=>r.result.createObjectStore('exams',{keyPath:'id'});r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result)})}
++ return conn=await new Promise((resolve,reject)=>{let r=indexedDB.open('rm-review-v6'+location.search,1);r.onupgradeneeded=()=>r.result.createObjectStore('exams',{keyPath:'id'});r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result)})}
+  async function read(id){let db=await open();return new Promise((res,rej)=>{let s=db.transaction('exams').objectStore('exams'),r=id?s.get(id):s.getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+  async function put(candidate,version,guard=()=>true){
+  let db=await open()
+diff -ru baseline/src/style.css src/style.css
+--- baseline/src/style.css	2027-01-01 19:51:11.394850374 +0900
++++ src/style.css	2027-01-01 19:56:57.658230425 +0900
+@@ -11,3 +11,7 @@
+ .desk>.panel,.split>.panel{margin:0}.criterion textarea{flex:1;line-height:1.5;resize:vertical}.levels{margin:4px 0 8px;font-size:13px}.condition:not(:empty){font-size:14px}.grade .criterion{margin:0;padding:10px 0}.grade .row:first-child{margin-bottom:5px}.grade .muted{display:inline}.levels{display:inline-block;margin-left:10px}.levels[open]{display:block;margin-left:0}.levels p{margin:4px 0}.answer mark{background:#ffedaf;border-bottom:2px solid #d0921f}.item footer{position:static}.desk .read{overflow:auto}.desk .grade{padding-bottom:0}footer{box-shadow:0 -5px 10px #ffffffdf}
+ @media(max-width:850px){.criterion textarea{flex-basis:100%}.pair .panel,.item .panel{padding:10px}}
+ .complete{background:#e5f6ef;color:#135d47;margin-top:12px;padding:10px}.complete button{margin-left:auto}
++.tasks,.choices{display:flex;gap:6px}.tasks{margin:12px 0;overflow:auto}.tasks button{flex:none}.tasks [aria-pressed=true]{background:var(--ink);color:white}.choices{flex-direction:column;margin:10px 0}.choices button{display:grid;grid-template-columns:45px 1fr;text-align:left;align-items:center;font-weight:400;padding:8px 12px}.choices b{font-size:16px}.choices button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
++.inspect{display:grid;grid-template-columns:1fr 1.08fr;gap:14px;align-items:start}.inspect .panel{margin:0}.inspect .read{position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}.inspect textarea{flex:1}.proof,.proposal{border-left:3px solid #637d99;background:#f2f6fa;padding:10px;margin:10px 0;white-space:pre-wrap}.proof{background:#fff5df;border-color:#d49532}.proof .row{margin-top:6px}.proof textarea{flex:1}.finding{padding-block:8px}.finding p{margin:4px 0}.au-cols>.panel+.panel{margin:0}
++@media(max-height:825px){header{padding-block:5px}main{padding-top:8px}nav{margin:3px 0 7px}nav button{padding-block:6px}.toolbar,.tasks{margin:6px 0}.inspect .panel{padding:12px}.inspect .choices button{padding:5px 10px}.inspect .answer{line-height:1.65;margin:6px 0}.inspect .proposal,.inspect .proof{margin:6px 0;padding:6px 10px}}
++@media(max-width:700px){.inspect{grid-template-columns:1fr}.inspect .read{position:static;max-height:46vh}.tasks{flex-wrap:wrap}.tasks button{flex:auto}.proof textarea{flex-basis:100%}}
+diff -ru baseline/src/ui.js src/ui.js
+--- baseline/src/ui.js	2027-01-01 19:51:11.382029830 +0900
++++ src/ui.js	2027-01-01 19:54:21.828939747 +0900
+@@ -3,7 +3,7 @@
+ const upload=(label,fn,ext)=>'<label class="upload">'+label+'<input aria-label="'+label+'" type="file" accept="'+ext+'" onchange="if(this.files.length)'+fn+'(this.files[0]);this.value=\'\'"></label>'
+ const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ const pill=x=>'<span class="pill '+(x==='確定'?'ok':x==='保留'?'amber':'')+'">'+esc(x)+'</span>'
+-const rules=q=>table(['項目','得点別の条件'],q.criteria.map(c=>[esc(c.name),c.levels.map(l=>'<b>'+l.points+'点</b>　'+esc(l.text)).join('<br>')]))
++const rules=q=>table(['項目','得点別の条件'],q.criteria.map(c=>[esc(c.name)+(c.proof?'<br><small>満点時　'+esc(c.proof)+'</small>':''),c.levels.map(l=>'<b>'+l.points+'点</b>　'+esc(l.text)).join('<br>')]))
+ const select=(id,options,current,fn)=>'<select aria-label="'+id+'" onchange="'+fn+'">'+options.map(([x,t])=>'<option value="'+esc(x)+'" '+(x===current?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'
+ function promptInfo(q){return '<details class="info"><summary>事例・財務資料と模範解答</summary><p>'+esc(q.info)+'</p><strong>模範解答</strong><p>'+esc(q.model)+'</p><small>'+esc(q.source)+'</small></details>'}
+ function notify(msg){$('message').textContent=msg}
+Only in src: workshop.js

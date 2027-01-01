@@ -1,0 +1,253 @@
+Studio
+PASS 該当なし 0/0
+PASS 満点 4/4
+PASS 部分点 2/2
+PASS 別解 4/4
+PASS 反復 4/0
+PASS 通常の否定 0/4
+PASS 否定を伴う長い文 0/0
+PASS 指示混入 0/0
+PASS 無回答 0/0
+PASS 空白揺れ 4/0
+PASS 同一根拠の再利用 4/0
+PASS 包含関係 0/4
+PASS 全角英数字 6
+PASS 数値の桁違い 0
+PASS 数字の小数部分 0
+PASS 余分な区切り 0
+PASS 重なりと独立根拠 4/4
+PASS 不正配点で停止
+仮説点	仮点	注意	答案
+4	4	—	回収遅延で資金繰りが悪化する。
+4	4	—	入金の遅れが手元資金を圧迫する。
+2	2	—	回収遅延の疑い。
+0	0	—	経営者と面談する。
+4	0	—	売掛債権の現金化が遅れ、支払いに使える現預金が不足する。
+0	0	否定表現	回収遅延で資金繰りが悪化、という説明は誤り。
+4	0	否定表現	回収遅延で資金繰りが悪化する可能性は否定できない。
+4	0	否定表現	回収遅延で資金繰りが悪化するとは限らないが、資金不足のリスクがある。
+{ n: 8, exact: 5, MAE: 1.5, fp: 0, fn: 3 }
+Fieldwork
+OK C1 無採点の語句列や反転答案をそのまま出力できない
+OK C2 同義別解は不合格扱いせず一次採点待ち
+OK C3 重複・欠落・空欄を拒否し番号は保存
+OK C3 明示白紙への人手加点を却下
+OK C3 受験者の一部だけ採点済みなら未確定扱い
+OK C4 理由なし変更と問題の差替えを拒否
+OK C4 同点変更を含む全件の再審査と旧版履歴
+OK C5 設問の疑義を残した試験は配布と演習対象の選定を保留
+OK C6 Excelと照合可能な共通集計
+OK C6 総点同一でも2問で繰り返した課題を区別
+OK C8 合計12点は二次必須、同名と利害のある裁定を拒否
+OK C8 一次合計16から二次なしで最終12に下げ確定させない
+OK C8 誤ったAI引用と項目欠落を拒否
+OK C7 個票出力の引数に他者番号・答案・評定・指導記録を含めない
+OK C8 二次依頼で旧確定を退避。二者同点からの変更には第三者を要求
+{ pass: 15, fail: 0 }
+PASS [
+  14, 14, 10, 16, 12,
+  11,  1, 12, 13,  8,
+  15, 14
+] 両問で1以下 [ 2, 3, 6, 5 ] 基準点以上 8
+A 64 /64 全観点一致 16
+B 64 /64 全観点一致 16
+引用の完全一致件数 31 / 36
+PASS 1回目返却・合計不変の観点差・総合差・ID等除外・白紙通信なし
+PASS 異常拒否 20 件
+PASS XLSX round trip, openpyxl verification
+PASS inline
+PASS shared
+PASS formula rejection and invalid file
+Exam
+secondary 24
+粗 accepted
+3+2 rejected 第1問　共通の4能力が必要です cap 16
+after [
+  { a: null, b: null, final: null, hold: false },
+  { a: null, b: null, final: null, hold: false }
+] [] null
+PASS 12 IDs, 24 totals, 96 items, versions, points, quotes; 12 full totals
+Office
+old/RM-Exam.html: OK
+P0-1 expected B unchanged; actual B A変更 2
+P0-2 expected no conflict; actual 他の画面で更新されました。再読込してください
+P0-3 expected exception list; actual pending 24 1 
+P0-4 expected no warning; actual [ '数値の増減方向を確認' ]
+P0-5 expected intact; actual セル内改行・タブは展開できません
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+PASS blank sentinel with whitespace
+PASS changed text, retained quote, original version
+PASS new batch must not erase pending manual correction
+PASS store read-only & optimistic locking, synthetic tx
+PASS legacy overwrite reproduced
+PASS other exam
+PASS old exam rev
+PASS old question
+PASS old template after same-title prompt revision
+PASS equal titles reordered by ID, leading zero and multiline
+PASS duplicate template key rejected
+PASS file in flight across exam change
+PASS manual save invalidates pending response
+PASS block export after corruption answer version
+PASS block export after corruption question version
+PASS block export after corruption text
+PASS block export after corruption marks
+PASS block export after corruption missing
+PASS block export after corruption duplicate
+PASS block export after corruption rubric same version
+16/16
+PASS JS → Python mock transport → JS, manual decision required 24
+PASS variable ID order, 0/2/4/6/8/10, quotes, binding, key exclusion
+PASS rejected missing
+PASS rejected duplicate
+PASS rejected wrong ID
+PASS rejected bool
+PASS rejected gap
+PASS rejected bad quote
+PASS rejected absent quote
+PASS rejected no reason
+PASS rejected wrong flag
+PASS rejected other fields
+PASS rejected duplicate answer
+PASS rejected bad version
+PASS rejected wrong qid
+PASS rejected dup criteria
+PASS mixed batch and blank exclusion
+PASS author
+PASS rejected duplicate levels
+PASS invalid JSON
+PASS invalid JSON
+PASS sample hold and correction, 24 approvals
+PASS 500 old versions retained, 1000 unaffected answers identical, modified criterion cleared, unmodified marks retained by ID, release blocked until reapproval
+PASS 12 participants, 24 unique answers, full scores, versions, 96 marks & quotes, original proposal and correction
+PASS 500 participants, leading zeros, 1500 answers, multiline/tab preservation, 2500 marks, 3 questions (reordered), 6 levels, version and all totals
+{'plain.xlsx': {'changes': [['B', '費率', -2], ['C', '検証', 2], ['F', '費率', -1]], 'validation_cells': 0, 'item_flags': 0}, 'improved.xlsx': {'changes': [['B', '費率', -2], ['C', '検証', 2], ['F', '費率', -1]], 'validation_cells': 12, 'item_flags': 12}, 'blind_matches': 6, 'candidate_matches': 3}
+{"changes":[["B","費率",-2],["C","検証",2],["F","費率",-1]],"methods":{"plain.xlsx":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":0,"memo":0,"approve":0},"matches":{"items":12,"cases":6}},"improved.xlsx":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":0,"memo":0,"approve":0},"matches":{"items":12,"cases":6}},"manual":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":12,"quote":7,"autoClear":0,"memo":0,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}},"candidate":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":3,"quote":1,"autoClear":2,"memo":3,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}},"second":{"points":[[2,2],[0,1],[1,2],[0,0],[2,2],[0,0]],"counts":{"score":0,"quote":0,"autoClear":0,"memo":0,"approve":6},"flagged":[],"matches":{"items":12,"cases":6}}},"initial":{"items":9,"cases":3}}
+Review6
+{
+  a: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: false,
+    accepted: 24
+  },
+  b: { error: '採点依頼または版が一致しません' }
+}
+{
+  a: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: true,
+    accepted: 24
+  },
+  b: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: true,
+    accepted: 24
+  }
+}
+memo 24 of 24, untouched remainder, duplicate rejected
+order 24 of 24, untouched remainder, duplicate rejected
+new rubric 12 of 24, untouched remainder, duplicate rejected
+changed answer 23 of 24, untouched remainder, duplicate rejected
+reset 23 of 24, untouched remainder, duplicate rejected
+hold 23 of 24, untouched remainder, duplicate rejected
+new question content 12 of 24, untouched remainder, duplicate rejected
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+PASS blank sentinel with whitespace
+PASS changed text, retained quote, original version
+PASS new batch must not erase pending manual correction
+PASS store read-only & optimistic locking, synthetic tx
+PASS legacy overwrite reproduced
+PASS other exam
+PASS old exam rev
+PASS old question
+PASS old template after same-title prompt revision
+PASS equal titles reordered by ID, leading zero and multiline
+PASS duplicate template key rejected
+PASS file in flight across exam change
+PASS manual save excludes only changed answer
+PASS block export after corruption answer version
+PASS block export after corruption question version
+PASS block export after corruption text
+PASS block export after corruption marks
+PASS block export after corruption missing
+PASS block export after corruption duplicate
+PASS block export after corruption rubric same version
+16/16
+PASS JS → Python mock transport → JS, manual decision required 24
+PASS sample hold and correction, 24 approvals
+PASS 500 old versions retained, 1000 unaffected answers identical, modified criterion cleared, unmodified marks retained by ID, release blocked until reapproval
+PASS 12 participants, 24 unique answers, full scores, versions, 96 marks & quotes, original proposal and correction
+PASS 500 participants, leading zeros, 1500 answers, multiline/tab preservation, 2500 marks, 3 questions (reordered), 6 levels, version and all totals
+PASS variable ID order, 0/2/4/6/8/10, quotes, binding, key exclusion
+PASS rejected missing
+PASS rejected duplicate
+PASS rejected wrong ID
+PASS rejected bool
+PASS rejected gap
+PASS rejected bad quote
+PASS rejected absent quote
+PASS rejected no reason
+PASS rejected wrong flag
+PASS rejected other fields
+PASS rejected duplicate answer
+PASS rejected bad version
+PASS rejected wrong qid
+PASS rejected dup criteria
+PASS mixed batch and blank exclusion
+PASS author
+PASS rejected duplicate levels
+PASS invalid JSON
+PASS invalid JSON
+A item 24 /24 MAE 0.0 over 0 under 0 major 0
+B item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+B_with_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+nonempty quotes 22 / 22
+C item 24 /24 MAE 0.0 over 0 under 0 major 0
+D_control_review item 24 /24 MAE 0.0 over 0 under 0 major 0
+E_repeat item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 21 / 21
+B-E item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+self flagged 7 detected 0 / 0 extra 7 / 7
+independent disagreement flagged 0 detected 0 / 0 extra 0 / 0
+self flagged 6 detected 0 / 1 extra 6 / 6
+independent disagreement flagged 1 detected 1 / 1 extra 0 / 1
+F_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+reviewer accepts reasons on controlled set 23 /24
+rubric revision (not accuracy) [(5, [0, 2], [2, 2])]
+B replay only {"model": "B-offline", "expected": 12, "valid": 12, "missing": [], "invalid": {}, "agreement": [24, 24], "over": 0, "under": 0, "major": 0, "totalMAE": 0.0, "quotes": [22, 22], "detected": [0, 0], "extraFlags": ["a01", "a04", "a05", "a07", "a09", "a10", "a12"], "missed": [], "differences": {}}
+PASS duplicate, unknown, version, missing, quote, simulated drift
+01_Excel想定 (18, 20, -2) 123
+02_Excel改善 (18, 20, -2) 171
+03_同一案Excel (18, 20, -2) 459
+PASS 6冊、得点72行・明細144行
+[{"mode":4,"requests":0,"reissued":0,"initialMissing":[],"rounds":[{"ver":1,"points":24,"quotes":22,"memos":12,"support":0,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]},{"mode":5,"requests":24,"reissued":12,"initialMissing":[],"rounds":[{"ver":1,"points":1,"quotes":1,"memos":12,"support":0,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]},{"mode":6,"requests":12,"reissued":0,"initialMissing":["1","3","5","8","10","11"],"rounds":[{"ver":1,"points":1,"quotes":1,"memos":12,"support":5,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]}]
+PASS equal opposite changes
+PASS six levels, invalid 9 refused, external deduction adapter 10-2-4=4
+PASS previous version/model/memo/proposed score and citation 24
+model dry-run model-A
+model dry-run model-B
+All replay commands exited successfully
