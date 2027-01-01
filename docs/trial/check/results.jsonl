@@ -1,0 +1,18 @@
+{"test": "異なる識別 検品票#数量", "refs": ["出荷票", "検品票"], "auto": "要確認", "changed": false, "human": null, "verify": false}
+{"test": "異なる単位 検品票#数量", "refs": ["出荷票", "検品票"], "auto": "要確認", "changed": false, "human": null, "verify": false}
+{"test": "合計 +空白0", "refs": ["出荷票", "内訳", "検品票"], "auto": "要確認", "changed": false, "human": null, "verify": false}
+{"test": "重要項目・単位差替 検品票#数量", "refs": ["出荷票", "検品票"], "auto": "要確認", "changed": true, "human": null, "verify": false, "phase": "確認中", "final": null}
+{"test": "異なる識別 検品票 #数量", "refs": ["出荷票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "異なる単位 検品票 #数量", "refs": ["出荷票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "合計 +空白1", "refs": ["出荷票", "内訳"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "重要項目・単位差替 検品票 #数量", "refs": ["出荷票"], "auto": "適合", "changed": false, "human": "適合", "verify": true, "phase": "確定", "final": "適合"}
+{"test": "識別 A", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "識別 未定", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "識別 TBD", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "識別 -", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "桁区切り", "refs": ["出荷票", "検品票"], "auto": "不備", "changed": false, "human": null, "verify": false}
+{"test": "適用日相違", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": null, "verify": true}
+{"test": "未指定の別紙", "refs": ["出荷票", "検品票"], "auto": "適合", "changed": false, "human": "適合", "verify": true}
+{"test": "独立した二組・甲だけ単位変更", "rows": [["甲", "要確認", true, null], ["乙", "適合", false, "適合"]]}
+{"test": "mixed", "raw": false, "unique": 202, "hist": {"不備": 4, "要確認": 86, "適合": 99, "対象外": 13}, "counts": {"auto": 99, "out": 13, "wait": 90, "bad": 4}, "bad": ["Q001", "Q032", "Q065", "Q091"]}
+{"test": "mixed", "raw": true, "unique": 202, "hist": {"不備": 4, "要確認": 185, "対象外": 13}, "counts": {"auto": 0, "out": 13, "wait": 189, "bad": 4}, "bad": ["Q001", "Q032", "Q065", "Q091"]}

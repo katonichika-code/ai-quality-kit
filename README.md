@@ -21,3 +21,5 @@ Playwright Python と許可された Chromium がある場合のみ、`python to
 [開発事例の索引](case-studies/INDEX.md) から、[法人営業RM資格試験](case-studies/rm-exam/README.md) の旧版・改善版、失敗の再現、合成データによる比較、未解決事項を確認できます。
 
 [汎用チェックAI](case-studies/recurring-document-check/README.md) では、差替え後の誤継承や異種202項目の確認を[旧版と改善版で再現](case-studies/recurring-document-check/RUN.md)できます。
+
+[開発判断の試行と再開地点](docs/trial/README.md)　訂正の前後で変える対象・維持する対象を合成例で照合。検証ブランチの任意手順です。
