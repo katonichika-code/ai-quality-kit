@@ -1,0 +1,118 @@
+{
+  a: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: false,
+    accepted: 24
+  },
+  b: { error: '採点依頼または版が一致しません' }
+}
+{
+  a: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: true,
+    accepted: 24
+  },
+  b: {
+    score: 8,
+    quote: '商品別原価表を取り寄せる。',
+    flags: [],
+    blocked: true,
+    accepted: 24
+  }
+}
+memo 24 of 24, untouched remainder, duplicate rejected
+order 24 of 24, untouched remainder, duplicate rejected
+new rubric 12 of 24, untouched remainder, duplicate rejected
+changed answer 23 of 24, untouched remainder, duplicate rejected
+reset 23 of 24, untouched remainder, duplicate rejected
+hold 23 of 24, untouched remainder, duplicate rejected
+new question content 12 of 24, untouched remainder, duplicate rejected
+PASS late examId
+PASS late rev
+PASS late jobId
+PASS lost then retry one
+PASS version then retry one
+PASS quote then retry one
+PASS duplicate then retry one
+PASS unrelated trial editor
+PASS incomplete roster
+PASS blank sentinel with whitespace
+PASS changed text, retained quote, original version
+PASS new batch must not erase pending manual correction
+PASS store read-only & optimistic locking, synthetic tx
+PASS legacy overwrite reproduced
+PASS other exam
+PASS old exam rev
+PASS old question
+PASS old template after same-title prompt revision
+PASS equal titles reordered by ID, leading zero and multiline
+PASS duplicate template key rejected
+PASS file in flight across exam change
+PASS manual save excludes only changed answer
+PASS block export after corruption answer version
+PASS block export after corruption question version
+PASS block export after corruption text
+PASS block export after corruption marks
+PASS block export after corruption missing
+PASS block export after corruption duplicate
+PASS block export after corruption rubric same version
+16/16
+PASS JS → Python mock transport → JS, manual decision required 24
+PASS sample hold and correction, 24 approvals
+PASS 500 old versions retained, 1000 unaffected answers identical, modified criterion cleared, unmodified marks retained by ID, release blocked until reapproval
+PASS 12 participants, 24 unique answers, full scores, versions, 96 marks & quotes, original proposal and correction
+PASS 500 participants, leading zeros, 1500 answers, multiline/tab preservation, 2500 marks, 3 questions (reordered), 6 levels, version and all totals
+PASS variable ID order, 0/2/4/6/8/10, quotes, binding, key exclusion
+PASS rejected missing
+PASS rejected duplicate
+PASS rejected wrong ID
+PASS rejected bool
+PASS rejected gap
+PASS rejected bad quote
+PASS rejected absent quote
+PASS rejected no reason
+PASS rejected wrong flag
+PASS rejected other fields
+PASS rejected duplicate answer
+PASS rejected bad version
+PASS rejected wrong qid
+PASS rejected dup criteria
+PASS mixed batch and blank exclusion
+PASS author
+PASS rejected duplicate levels
+PASS invalid JSON
+PASS invalid JSON
+A item 24 /24 MAE 0.0 over 0 under 0 major 0
+B item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+B_with_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+nonempty quotes 22 / 22
+C item 24 /24 MAE 0.0 over 0 under 0 major 0
+D_control_review item 24 /24 MAE 0.0 over 0 under 0 major 0
+E_repeat item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 21 / 21
+B-E item 24 /24 MAE 0.0 over 0 under 0 major 0
+nonempty quotes 22 / 22
+self flagged 7 detected 0 / 0 extra 7 / 7
+independent disagreement flagged 0 detected 0 / 0 extra 0 / 0
+self flagged 6 detected 0 / 1 extra 6 / 6
+independent disagreement flagged 1 detected 1 / 1 extra 0 / 1
+F_control item 23 /24 MAE 0.167 over 1 under 0 major 1
+reviewer accepts reasons on controlled set 23 /24
+rubric revision (not accuracy) [(5, [0, 2], [2, 2])]
+B replay only {"model": "B-offline", "expected": 12, "valid": 12, "missing": [], "invalid": {}, "agreement": [24, 24], "over": 0, "under": 0, "major": 0, "totalMAE": 0.0, "quotes": [22, 22], "detected": [0, 0], "extraFlags": ["a01", "a04", "a05", "a07", "a09", "a10", "a12"], "missed": [], "differences": {}}
+PASS duplicate, unknown, version, missing, quote, simulated drift
+01_Excel想定 (18, 20, -2) 123
+02_Excel改善 (18, 20, -2) 171
+03_同一案Excel (18, 20, -2) 459
+PASS 6冊、得点72行・明細144行
+[{"mode":4,"requests":0,"reissued":0,"initialMissing":[],"rounds":[{"ver":1,"points":24,"quotes":22,"memos":12,"support":0,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]},{"mode":5,"requests":24,"reissued":12,"initialMissing":[],"rounds":[{"ver":1,"points":1,"quotes":1,"memos":12,"support":0,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]},{"mode":6,"requests":12,"reissued":0,"initialMissing":["1","3","5","8","10","11"],"rounds":[{"ver":1,"points":1,"quotes":1,"memos":12,"support":5,"approvals":12},{"ver":2,"points":12,"quotes":10,"memos":12,"support":0,"approvals":12}]}]
+PASS equal opposite changes
+PASS six levels, invalid 9 refused, external deduction adapter 10-2-4=4
+PASS previous version/model/memo/proposed score and citation 24
+model dry-run model-A
+model dry-run model-B

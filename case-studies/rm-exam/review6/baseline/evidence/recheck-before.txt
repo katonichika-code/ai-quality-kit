@@ -1,0 +1,17 @@
+PASS legacy overwrite reproduced
+PASS other exam
+PASS old exam rev
+PASS old question
+FAIL old template after same-title prompt revision Missing expected rejection.
+PASS equal titles reordered by ID, leading zero and multiline
+PASS duplicate template key rejected
+PASS file in flight across exam change
+PASS manual save invalidates pending response
+PASS block export after corruption answer version
+PASS block export after corruption question version
+PASS block export after corruption text
+PASS block export after corruption marks
+PASS block export after corruption missing
+PASS block export after corruption duplicate
+FAIL block export after corruption rubric same version Missing expected exception.
+14/16

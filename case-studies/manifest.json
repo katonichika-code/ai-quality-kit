@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "relativeTo": "case-studies/",
+  "cases": [
+    {
+      "id": "rm-exam",
+      "title": "法人営業RM資格試験",
+      "status": "synthetic-evaluation",
+      "entry": "rm-exam/README.md",
+      "resume": "rm-exam/STATUS.md",
+      "timeline": "rm-exam/TIMELINE.md",
+      "briefs": "rm-exam/BRIEFS.md",
+      "design": "rm-exam/DESIGN.md",
+      "decisions": "rm-exam/DECISIONS.md",
+      "run": "rm-exam/RUN.md",
+      "tests": "rm-exam/verify.sh",
+      "failures": "rm-exam/FAILURES.md",
+      "evidence": "rm-exam/replay.txt",
+      "integrity": "rm-exam/SHA256SUMS",
+      "transfer": "cross-case/rm-exam.md",
+      "versions": [
+        "rm-exam/history/legacy_reference/dist/index.html",
+        "rm-exam/history/12_source/dist/index.html",
+        "rm-exam/exam/RM-Exam.html",
+        "rm-exam/review6/baseline/RM-Office.html",
+        "rm-exam/review6/RM-Review6.html"
+      ]
+    }
+  ]
+}

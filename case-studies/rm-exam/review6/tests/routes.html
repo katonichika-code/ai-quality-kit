@@ -1,0 +1,53 @@
+<!doctype html><meta charset="utf-8"><title>操作比較</title><pre></pre><iframe width="1366" height="768"></iframe>
+<script>
+// Before running: same R-001 proposal 2 to 1 + memo, no page switch allowed, must preserve R-002.
+// Same author edit c3 partial point text. Same analysis lookup R-001. No time or precision claim.
+const f=document.querySelector('iframe'), log=s=>document.querySelector('pre').textContent+=JSON.stringify(s)+'\n'
+const assert=(v,m)=>{if(!v)throw Error(m)}
+async function test(){
+ await new Promise(r=>{f.onload=r;f.src='host.html?routes='+crypto.randomUUID()})
+ let w=f.contentWindow,d=w.document;await w.ready;w.confirm=()=>true
+ const e=()=>w.api.e,find=t=>[...d.querySelectorAll('button')].find(b=>b.textContent===t),el=s=>d.querySelector(s)
+ const input=(node,x)=>{node.value=x;node.dispatchEvent(new w.Event('input',{bubbles:true}))}
+ let n
+ function reset(){n={clicks:0,inputs:0}}
+ reset()
+ d.addEventListener('click',()=>n.clicks++)
+ d.addEventListener('input',()=>n.inputs++)
+ async function saved(){
+  for(let i=0;i<100;i++){if(d.getElementById('saveState').textContent==='端末に保存済み')return;await new Promise(r=>w.requestAnimationFrame(r))}
+  throw Error(d.getElementById('message').textContent)
+ }
+ for(let mode of ['split','focus']){
+  await w.home();await w.create(2);w.edit();w.api.Author.cmd(mode);reset()
+  if(mode==='focus')find('検証の設計').click()
+  input(el('[data-ref="text.2.1"]'),'資料名のみも許容')
+  find('変更内容を確認').click();find('保存する').click();await saved()
+  assert(e().qs[0].criteria[2].levels[1].text==='資料名のみも許容','author')
+  log({mode,...n,updated:1})
+ }
+ for(let mode of ['one','pair','item','risk']){
+  await w.home();await w.create(1);await w.newRun(false,true);w.chooseMode(mode);reset()
+  const a=e().answers[0],other=JSON.stringify(e().answers.slice(1)),c=a.marks[2].cid
+  let selection=0
+  if(mode==='item'){let sel=el('[aria-label="採点項目"]');sel.value=c;sel.dispatchEvent(new w.Event('change'));selection++}
+  let container=d.getElementById('m'+a.id+c)
+  container.querySelectorAll('.scale button')[1].click()
+  input(el('[aria-label="判断理由"]'),'資料名だけで見方の説明なし')
+  if(mode==='item')el('footer summary').click()
+  find('確定する').click();await saved()
+  assert(e().answers[0].state==='確定'&&e().answers[0].marks[2].points===1&&other===JSON.stringify(e().answers.slice(1))&&w.api.v.mode===mode,'wrong target or page')
+  log({mode,...n,select:selection,othersUnchanged:23})
+ }
+ for(let a of e().answers.slice(1)){w.change({qid:a.qid,aid:a.id});if(a.marks[2].points===2&&a.person!=='R-001')w.setMark(a.id,a.marks[2].cid,'support',a.marks[2].quote);if(a.marks[2].points===2&&a.person!=='R-001')w.setMark(a.id,null,'memo','同一文中に資料名と比較方法がある');await w.saveMark(a.id,'確定')}
+ for(let mode of ['item','row']){
+  w.change({page:4,qid:e().qs[0].id,results:mode});reset()
+  if(mode==='item')el('tr:nth-child(3) td:last-child summary').click()
+  const b=[...d.querySelectorAll('button')].find(b=>b.textContent==='R-001'&&b.offsetWidth>0);b.click()
+  assert(w.api.v.aid===e().answers[0].id&&el('.read h2').textContent==='R-001','drill')
+  log({analysis:mode,...n})
+ }
+ log('PASS')
+}
+test().catch(x=>log(x.stack))
+</script>

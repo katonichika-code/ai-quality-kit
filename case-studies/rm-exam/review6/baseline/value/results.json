@@ -1,0 +1,221 @@
+{
+  "changes": [
+    [
+      "B",
+      "費率",
+      -2
+    ],
+    [
+      "C",
+      "検証",
+      2
+    ],
+    [
+      "F",
+      "費率",
+      -1
+    ]
+  ],
+  "methods": {
+    "plain.xlsx": {
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "score": 12,
+        "quote": 0,
+        "memo": 0,
+        "approve": 0
+      },
+      "matches": {
+        "items": 12,
+        "cases": 6
+      }
+    },
+    "improved.xlsx": {
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "score": 12,
+        "quote": 0,
+        "memo": 0,
+        "approve": 0
+      },
+      "matches": {
+        "items": 12,
+        "cases": 6
+      }
+    },
+    "manual": {
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "score": 12,
+        "quote": 7,
+        "autoClear": 0,
+        "memo": 0,
+        "approve": 6
+      },
+      "flagged": [],
+      "matches": {
+        "items": 12,
+        "cases": 6
+      }
+    },
+    "candidate": {
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "score": 3,
+        "quote": 1,
+        "autoClear": 2,
+        "memo": 3,
+        "approve": 6
+      },
+      "flagged": [],
+      "matches": {
+        "items": 12,
+        "cases": 6
+      }
+    },
+    "second": {
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "counts": {
+        "score": 0,
+        "quote": 0,
+        "autoClear": 0,
+        "memo": 0,
+        "approve": 6
+      },
+      "flagged": [],
+      "matches": {
+        "items": 12,
+        "cases": 6
+      }
+    }
+  },
+  "initial": {
+    "items": 9,
+    "cases": 3
+  }
+}

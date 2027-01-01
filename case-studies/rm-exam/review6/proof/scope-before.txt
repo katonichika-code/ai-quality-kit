@@ -1,0 +1,17 @@
+<anonymous_script>:82
+;const uid=()=>crypto.randomUUID(), copy=structuredClone, check=(b,m)=>{if(!b)throw Error(m)}, textOK=x=>typeof x==='string'&&x.trim().length>0, distinct=a=>new Set(a).size===a.length, total=a=>a.reduce((s,x)=>s+x,0)
+                                                                              ^
+
+Error: 採点依頼または版が一致しません
+    at check (eval at <anonymous> (review6/tests/scope.cjs:3:11), <anonymous>:82:85)
+    at Object.apply (eval at <anonymous> (review6/tests/scope.cjs:3:11), <anonymous>:142:14)
+    at Object.<anonymous> (review6/tests/scope.cjs:17:4)
+    at Module._compile (node:internal/modules/cjs/loader:1941:14)
+    at Object..js (node:internal/modules/cjs/loader:2072:10)
+    at Module.load (node:internal/modules/cjs/loader:1663:32)
+    at Module._load (node:internal/modules/cjs/loader:1453:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.24.0

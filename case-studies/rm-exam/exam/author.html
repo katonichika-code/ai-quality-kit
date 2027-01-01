@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><pre id="report"></pre><iframe src="app/?authorcheck" width=1366 height=768></iframe><script>
+const f=document.querySelector('iframe');f.onload=async()=>{let w=f.contentWindow,d=w.document,get=id=>d.getElementById(id),print=x=>report.textContent+=JSON.stringify(x)+'\n',click=t=>{let b=[...d.querySelectorAll('button')].find(x=>x.textContent===t);if(!b||b.disabled)throw Error(t);b.click()},assert=(x,s)=>{if(!x)throw Error(s)},a=()=>JSON.parse(localStorage.getItem('rm.office.4?authorcheck')).list.at(-1)
+try{
+get('new').value='作問検査';click('＋ 試験を作成');click('＋ 問題を追加');click('事例の見本を入れる');click('ひな型から案を作る');click('変更内容を確認');click('保存する');assert(a().qs.length===1,'draft');click('試しに採点');for(let j=0;j<4;j++){get('expected'+j).value=2;get('actual'+j).value=j?2:1}click('想定点と比較');print(a().qs[0].trials);assert(a().qs[0].trials[0].diff.includes('数値の解釈'),'trial')
+click('答案の取込');get('ids').value='001';get('paste').value='001\t粗利率は30%から25%に下落した。';click('名簿と照合して追加');w.pick(0,0,2);w.set(0,0,'z','30%から25%');for(let j=1;j<4;j++)w.pick(0,j,0);click('確定して次へ');click('問題と採点基準');click('問題・基準を編集');get('max0').value='1';click('変更内容を確認');click('保存する');click('採点');w.pick(0,0,1);click('確定して次へ');click('結果と分析');assert(a().people[0].g[0].s.join()==='1,0,0,0'&&a().qs[0].history[0].marks[0].g.s.join()==='2,0,0,0','delta');print('PASS 001 item1 v1 2 -> v2 1')
+}catch(x){print(x.stack+' '+get('error').textContent)}}
+</script>

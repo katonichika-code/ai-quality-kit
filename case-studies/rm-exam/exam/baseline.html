@@ -1,0 +1,65 @@
+<!doctype html><html lang=ja><meta charset=utf-8><title>旧版・操作比較</title>
+<style>body{font:14px/1.55 sans-serif;margin:12px}iframe{width:100%;height:680px;border:1px solid #cad3d9}pre{white-space:pre-wrap}</style>
+<b>旧版 ／ 未採点3名・2問　受領後〜Excel出力</b>
+<pre id=out>準備中</pre><iframe id=old></iframe>
+<script>
+const out=document.getElementById('out'),old=document.getElementById('old')
+async function run(){
+ const w=window,d=document,dialog=d.querySelector('dialog'),source=fixture.people.slice(0,3)
+ let file,phase='開始',report={},history=[]
+ const log=(s)=>parent.document.getElementById('out').textContent=s
+ try{
+  const existing=await new Promise((resolve,reject)=>{
+    const r=indexedDB.open('rm-baseline-audit-only',1)
+    r.onupgradeneeded=()=>r.result.createObjectStore('data')
+    r.onerror=()=>reject(r.error)
+    r.onsuccess=()=>{db=r.result;const read=db.transaction('data').objectStore('data').get(1);read.onsuccess=()=>resolve(read.result);read.onerror=()=>reject(read.error)}
+  })
+  e=sample();e.people=e.people.slice(0,3);e.people.forEach(p=>p.gs=e.qs.map(fresh))
+  state={user:'担当A',rev:existing?.rev||0,index:0,list:[e]};page='marks';draw()
+  download=(name,b)=>{file=b}
+  const start=performance.now()
+  function count(name){let a=report[phase]??={click:0,input:0,transition:0};a[name]++}
+  d.addEventListener('click',ev=>{if(ev.target.closest('button'))count('click')})
+  d.addEventListener('input',()=>count('input'))
+  const click=(b)=>{if(!b)throw Error('ボタンなし '+phase+' '+d.getElementById('dialog').innerText.slice(-130));b.click()}
+  const button=(title,root=dialog.open?dialog:d.getElementById('app'))=>click([...root.querySelectorAll('button')].find(b=>b.textContent.trim()===title))
+  const input=(id,val)=>{let t=d.getElementById(id);t.value=val;t.dispatchEvent(new Event('input',{bubbles:true}))}
+  const done=async()=>{while(pending)await new Promise(r=>setTimeout(r,1));if(dialog.open)throw Error(dialog.innerText.slice(0,180));count('transition')}
+  for(let [slot,label,actor] of [['a','一次','担当A'],['b','二次','担当B'],['final','確定','責任者']]){
+   phase=label
+   if(slot!=='a'){click(d.querySelector('.account'));count('transition');input('operator',actor);button('切り替える');await done()}
+   for(let z=0;z<2;z++){
+    if(z!==k){click(d.querySelectorAll('.tabs button')[z]);count('transition')}
+    for(let p=0;p<3;p++){
+     let g=e.people[p].gs[z]
+     if(slot==='b'&&stage(e,e.people[p],g)!=='二次採点')continue
+     click(d.querySelectorAll('#scripts tbody tr')[p].querySelector('button'));count('transition')
+     if(assessment.slot!==slot)throw Error('順序不一致')
+     if(slot==='final'){input('reason','基準と原文を照合');button('この設問を確定')}
+     else{
+      for(let x=0;x<4;x++){
+       if(x)button('次の観点')
+       let v=source[p].marks[z][x]
+       click(dialog.querySelectorAll('.level')[2-v])
+       if(v)input('quote',source[p].evidence[z][x])
+      }
+      button('評定を登録')
+     }
+     await done();history.push([label,p+1,z+1])
+    }
+   }
+  }
+  phase='出力';button('認定結果');count('transition');button('確定結果Excel')
+  while(pending)await new Promise(r=>setTimeout(r,1))
+  const data=await readBook(file)
+  const faults=e.people.flatMap((r,i)=>r.gs.map((g,z)=>[g.final?.scores.join()!==source[i].marks[z].join(),JSON.stringify(g.final?.quotes)!==JSON.stringify(source[i].evidence[z])]))
+  let ok=data.length===4&&data.slice(1).every((r,i)=>r[2]===source[i].id&&+r.at(-4)===[14,14,10][i]&&+r[1]===1)
+  log(JSON.stringify({ok,report,history,wrong:faults.filter(a=>a[0]).length,evidenceDiff:faults.filter(a=>a[1]).length,unconfirmed:e.people.flatMap(r=>r.gs).filter(g=>!g.final).length,rows:data.slice(1),automationMs:Math.round(performance.now()-start)})+'\n入力はテキスト欄1回単位。遷移はダイアログ開閉・設問タブ・ページ変更。準備・基準改訂・誤案修正なし。実ファイル保存はメモリ置換。')
+ }catch(err){log('FAIL '+phase+' '+err.stack+' '+JSON.stringify(report))}
+}
+;(async()=>{
+ const html=await (await fetch('before/dist/index.html')).text()
+ old.srcdoc=html.replace('<head>','<head><base href="'+new URL('before/dist/',location.href)+'">').replace('<script src="start.js"><\/script>','<script>('+run.toString()+')()<\/script>').replace('src="shell.js"', 'src="shell.js"')
+})().catch(e=>out.textContent=e.stack)
+</script></html>
