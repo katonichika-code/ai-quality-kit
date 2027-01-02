@@ -5,7 +5,7 @@ SOURCE=Path(__file__).resolve().parents[1]
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def assets(include_agent=False,source=SOURCE):
     paths=[]
-    for root in [source/'.claude/skills/app-quality',source/'.claude/skills/quality-review']:
+    for root in [source/'.claude/skills/app-quality',source/'.claude/skills/quality-review',source/'.claude/skills/japanese-writing-review']:
         paths.extend(p for p in sorted(root.rglob('*')) if p.is_file() and not p.is_symlink())
     if include_agent:paths.append(source/'.claude/agents/app-quality-reviewer.md')
     return [(p,p.relative_to(source)) for p in paths]
